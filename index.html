@@ -3,31 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Modern, hızlı ve güvenli giriş deneyimi." />
-<title>Hesabına Giriş Yap</title>
+<meta name="description" content="Nova — modern, hızlı ve güvenli giriş deneyimi." />
+<title>Nova — Hesabına Giriş Yap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
-  /* ============================================================
-     TEMA DEĞİŞKENLERİ
-  ============================================================ */
   :root {
     --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
     --font-display: "Sora", "Inter", system-ui, sans-serif;
-    --radius: 22px;
+    --radius: 24px;
     --radius-sm: 13px;
     --accent-1: #7c3aed;
     --accent-2: #06b6d4;
     --accent-3: #f472b6;
     --gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    --grad-text: linear-gradient(100deg, #a78bfa, #22d3ee 55%, #f472b6);
+    --ease-out: cubic-bezier(.22,1,.36,1);
   }
 
   html[data-theme="dark"] {
     --bg-1: #0b0b1e;
     --bg-2: #1e1b4b;
     --bg-3: #17153a;
-    --card-bg: rgba(255, 255, 255, 0.065);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --hero-veil: rgba(255, 255, 255, 0.03);
     --card-border: rgba(255, 255, 255, 0.14);
     --text: #f1f5f9;
     --text-dim: #94a3b8;
@@ -46,19 +46,20 @@
     --warning: #fbbf24;
     --divider: rgba(255, 255, 255, 0.13);
     --shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
-    --star-opacity: 1;
+    --net-opacity: 1;
   }
 
   html[data-theme="light"] {
     --bg-1: #eef2ff;
     --bg-2: #e0e7ff;
-    --bg-3: #f5f3ff;
-    --card-bg: rgba(255, 255, 255, 0.62);
-    --card-border: rgba(255, 255, 255, 0.9);
+    --bg-3: #fdf4ff;
+    --card-bg: rgba(255, 255, 255, 0.66);
+    --hero-veil: rgba(255, 255, 255, 0.35);
+    --card-border: rgba(255, 255, 255, 0.95);
     --text: #1e1b4b;
     --text-dim: #64748b;
     --text-faint: #94a3b8;
-    --input-bg: rgba(255, 255, 255, 0.7);
+    --input-bg: rgba(255, 255, 255, 0.72);
     --input-border: rgba(30, 27, 75, 0.14);
     --hover-bg: rgba(30, 27, 75, 0.06);
     --label-bg: #eef2ff;
@@ -72,7 +73,7 @@
     --warning: #d97706;
     --divider: rgba(30, 27, 75, 0.12);
     --shadow: 0 30px 70px rgba(79, 70, 229, 0.16);
-    --star-opacity: 0.35;
+    --net-opacity: 0.4;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -90,74 +91,42 @@
     color: var(--text);
     overflow-x: hidden;
     position: relative;
-    padding: 1.5rem;
+    padding: 2rem 1.5rem;
     transition: background 0.5s ease, color 0.3s ease;
   }
 
-  /* ============================================================
-     ARKA PLAN: AURORA + PARÇACIK DOKUSU
-  ============================================================ */
+  #net, #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+  #net { z-index: 0; opacity: var(--net-opacity); transition: opacity 0.5s ease; }
+  #confetti { z-index: 60; }
+
   .aurora {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
-    filter: blur(95px);
-    opacity: 0.55;
+    filter: blur(100px);
+    opacity: 0.5;
     pointer-events: none;
   }
-  html[data-theme="light"] .aurora { opacity: 0.4; filter: blur(110px); }
+  html[data-theme="light"] .aurora { opacity: 0.38; }
   .aurora span { position: absolute; border-radius: 50%; mix-blend-mode: screen; will-change: transform; }
   html[data-theme="light"] .aurora span { mix-blend-mode: normal; }
-  .aurora span:nth-child(1) {
-    width: 46vmax; height: 46vmax; background: var(--accent-1);
-    top: -16%; left: -12%; animation: drift1 20s ease-in-out infinite alternate;
-  }
-  .aurora span:nth-child(2) {
-    width: 42vmax; height: 42vmax; background: var(--accent-2);
-    bottom: -22%; right: -12%; animation: drift2 24s ease-in-out infinite alternate;
-  }
-  .aurora span:nth-child(3) {
-    width: 30vmax; height: 30vmax; background: var(--accent-3);
-    top: 42%; left: 56%; animation: drift3 28s ease-in-out infinite alternate;
-  }
+  .aurora span:nth-child(1) { width: 46vmax; height: 46vmax; background: var(--accent-1); top: -16%; left: -12%; animation: drift1 21s ease-in-out infinite alternate; }
+  .aurora span:nth-child(2) { width: 42vmax; height: 42vmax; background: var(--accent-2); bottom: -22%; right: -12%; animation: drift2 25s ease-in-out infinite alternate; }
+  .aurora span:nth-child(3) { width: 30vmax; height: 30vmax; background: var(--accent-3); top: 42%; left: 56%; animation: drift3 29s ease-in-out infinite alternate; }
   @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(18vw, 12vh) scale(1.28); } }
   @keyframes drift2 { from { transform: translate(0,0) scale(1.12); } to { transform: translate(-15vw, -17vh) scale(0.9); } }
   @keyframes drift3 { from { transform: translate(0,0) scale(0.95); } to { transform: translate(-21vw, 11vh) scale(1.22); } }
 
-  #stars {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: var(--star-opacity);
-    transition: opacity 0.5s ease;
-  }
-
-  .noise {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.55), transparent),
-      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.35), transparent),
-      radial-gradient(1.5px 1.5px at 61% 21%, rgba(255,255,255,.45), transparent),
-      radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,.35), transparent),
-      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,.4), transparent),
-      radial-gradient(1.5px 1.5px at 90% 86%, rgba(255,255,255,.3), transparent);
-    opacity: .6;
-  }
-  html[data-theme="light"] .noise { opacity: .25; }
-
-  /* ============================================================
-     ÜST BAR: TEMA DÜĞMESİ
-  ============================================================ */
   .theme-toggle {
     position: fixed;
     top: 1.1rem;
     right: 1.1rem;
-    z-index: 10;
+    z-index: 70;
     width: 44px; height: 44px;
     display: grid;
     place-items: center;
@@ -170,19 +139,157 @@
     -webkit-backdrop-filter: blur(14px);
     transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), background 0.25s;
   }
-  .theme-toggle:hover { transform: rotate(28deg) scale(1.08); background: var(--hover-bg); }
+  .theme-toggle:hover { transform: rotate(30deg) scale(1.08); background: var(--hover-bg); }
   .theme-toggle svg { width: 21px; height: 21px; }
   html[data-theme="dark"] .icon-sun { display: none; }
   html[data-theme="light"] .icon-moon { display: none; }
 
-  /* ============================================================
-     KART
-  ============================================================ */
-  .card-wrap { position: relative; z-index: 2; width: 100%; max-width: 440px; perspective: 1400px; }
+  .toast-wrap {
+    position: fixed;
+    top: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+    width: min(92vw, 420px);
+  }
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.15rem;
+    font-size: 0.87rem;
+    font-weight: 500;
+    border-radius: 12px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    animation: toastIn 0.45s cubic-bezier(.22,1.4,.36,1);
+  }
+  .toast.leaving { animation: toastOut 0.35s ease forwards; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-18px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes toastOut { to { opacity: 0; transform: translateY(-14px) scale(0.96); } }
+  .toast.success { background: rgba(6, 60, 45, 0.88); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+  .toast.error { background: rgba(70, 10, 25, 0.88); border: 1px solid rgba(251, 113, 133, 0.45); color: #fecdd3; }
+  .toast.info { background: rgba(30, 27, 75, 0.9); border: 1px solid rgba(167, 139, 250, 0.45); color: #ddd6fe; }
+  .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+  .shell {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+    width: 100%;
+    max-width: 1120px;
+  }
+
+  .hero { animation: heroIn 0.9s var(--ease-out) both; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    background: rgba(124, 58, 237, 0.14);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 999px;
+    margin-bottom: 1.3rem;
+  }
+  html[data-theme="light"] .badge { color: var(--accent-1); }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.65; } }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin-bottom: 1.1rem;
+  }
+  .grad-text {
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .lead {
+    color: var(--text-dim);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    max-width: 46ch;
+    margin-bottom: 1.8rem;
+  }
+
+  .features { display: flex; flex-direction: column; gap: 0.95rem; margin-bottom: 1.9rem; }
+  .feature { display: flex; align-items: flex-start; gap: 0.85rem; }
+  .feature .f-icon {
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: #a78bfa;
+  }
+  html[data-theme="light"] .feature .f-icon { color: var(--accent-1); }
+  .feature .f-icon svg { width: 18px; height: 18px; }
+  .feature b { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.1rem; }
+  .feature p { color: var(--text-dim); font-size: 0.83rem; line-height: 1.5; }
+
+  .stats { display: flex; gap: 2.2rem; margin-bottom: 1.9rem; }
+  .stat b { display: block; font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+  .stat span { color: var(--text-faint); font-size: 0.78rem; font-weight: 500; }
+
+  .testimonial {
+    position: relative;
+    max-width: 420px;
+    padding: 1.15rem 1.3rem;
+    background: var(--hero-veil);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .testimonial q {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    quotes: "“" "”";
+    margin-bottom: 0.8rem;
+  }
+  .t-author { display: flex; align-items: center; gap: 0.7rem; }
+  .t-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--gradient);
+  }
+  .t-author b { font-size: 0.84rem; font-weight: 600; display: block; }
+  .t-author span { color: var(--text-faint); font-size: 0.75rem; }
+
+  .card-col { display: flex; justify-content: center; }
 
   .card {
     position: relative;
-    padding: 2.6rem 2.3rem 2rem;
+    width: 100%;
+    max-width: 440px;
+    padding: 2.5rem 2.2rem 1.8rem;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
@@ -193,12 +300,8 @@
     transition: background 0.4s ease, border-color 0.4s ease;
     will-change: transform;
   }
-  .card.anim-in { animation: cardIn 0.85s cubic-bezier(.22,1,.36,1) both; }
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(32px) scale(.96); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
+  .card.anim-in { animation: cardIn 0.85s var(--ease-out) both; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(32px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
   .card::before {
     content: "";
     position: absolute;
@@ -211,7 +314,6 @@
     mask-composite: exclude;
     pointer-events: none;
   }
-
   .spotlight {
     position: absolute;
     inset: 0;
@@ -223,43 +325,36 @@
   }
   .card:hover .spotlight { opacity: 1; }
 
-  /* ============================================================
-     LOGO & BAŞLIK
-  ============================================================ */
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.6rem;
+  }
   .logo {
-    width: 66px; height: 66px;
-    margin: 0 auto 1.3rem;
-    border-radius: 19px;
+    width: 46px; height: 46px;
+    border-radius: 13px;
     display: grid;
     place-items: center;
     background: var(--gradient);
-    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.45);
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.45);
     animation: float 4.5s ease-in-out infinite;
-    position: relative;
-    transform: translateZ(40px);
+    flex-shrink: 0;
   }
-  @keyframes float { 0%, 100% { transform: translateZ(40px) translateY(0); } 50% { transform: translateZ(40px) translateY(-9px); } }
-  .logo svg { width: 34px; height: 34px; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .logo svg { width: 24px; height: 24px; }
+  .brand-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-name small { display: block; font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--text-faint); letter-spacing: 0.02em; }
 
-  h1 {
+  h2.form-title {
     font-family: var(--font-display);
-    font-size: 1.72rem;
+    font-size: 1.5rem;
     font-weight: 800;
-    text-align: center;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
-  .subtitle {
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.93rem;
-    margin: 0.5rem 0 1.5rem;
-    line-height: 1.5;
-  }
+  .subtitle { color: var(--text-dim); font-size: 0.9rem; margin: 0.45rem 0 1.4rem; line-height: 1.55; }
 
-  /* ============================================================
-     SEKMELER
-  ============================================================ */
   .tabs {
     position: relative;
     display: grid;
@@ -268,7 +363,7 @@
     border: 1px solid var(--input-border);
     border-radius: var(--radius-sm);
     padding: 4px;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.35rem;
   }
   .tab-indicator {
     position: absolute;
@@ -278,15 +373,15 @@
     background: var(--gradient);
     border-radius: 10px;
     box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
-    transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+    transition: transform 0.4s var(--ease-out);
   }
   .tabs[data-active="signup"] .tab-indicator { transform: translateX(100%); }
   .tab {
     position: relative;
     z-index: 1;
-    padding: 0.62rem;
+    padding: 0.6rem;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
     font-weight: 600;
     color: var(--text-dim);
     background: none;
@@ -296,25 +391,14 @@
     transition: color 0.3s ease;
   }
   .tab.active { color: #fff; }
-  html[data-theme="light"] .tab.active { color: #fff; }
 
-  /* ============================================================
-     PANELLER & FORM
-  ============================================================ */
-  .panel { display: none; flex-direction: column; gap: 0.95rem; }
-  .panel.active { display: flex; animation: panelIn 0.45s cubic-bezier(.22,1,.36,1); }
-  @keyframes panelIn {
-    from { opacity: 0; transform: translateX(14px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
+  .panel { display: none; flex-direction: column; gap: 0.9rem; }
+  .panel.active { display: flex; animation: panelIn 0.45s var(--ease-out); }
+  @keyframes panelIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
   .panel[data-dir="back"] { animation-name: panelBack; }
-  @keyframes panelBack {
-    from { opacity: 0; transform: translateX(-14px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
+  @keyframes panelBack { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
 
   .field { position: relative; }
-
   .field input {
     width: 100%;
     padding: 1rem 1rem 0.9rem 3rem;
@@ -351,11 +435,7 @@
   }
   html[data-theme="light"] .field input:focus ~ label,
   html[data-theme="light"] .field input:not(:placeholder-shown) ~ label { color: var(--accent-1); }
-  .field input:focus {
-    border-color: var(--accent-1);
-    box-shadow: 0 0 0 4px var(--focus-ring);
-    background: var(--hover-bg);
-  }
+  .field input:focus { border-color: var(--accent-1); box-shadow: 0 0 0 4px var(--focus-ring); background: var(--hover-bg); }
 
   .field .icon {
     position: absolute;
@@ -372,13 +452,7 @@
 
   .field.invalid input { border-color: var(--error); }
   .field.invalid .icon { color: var(--error); }
-  .error-text {
-    display: none;
-    color: var(--error);
-    font-size: 0.78rem;
-    font-weight: 500;
-    margin: 0.35rem 0 0 0.3rem;
-  }
+  .error-text { display: none; color: var(--error); font-size: 0.78rem; font-weight: 500; margin: 0.35rem 0 0 0.3rem; }
   .field.invalid .error-text { display: block; }
 
   .toggle-pass {
@@ -411,62 +485,24 @@
   .caps-hint.show { display: flex; }
   .caps-hint svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-  /* ---------- Şifre gücü ---------- */
   .strength { display: none; margin-top: 0.55rem; }
   .strength.show { display: block; animation: msgIn 0.3s ease; }
   .strength-bars { display: flex; gap: 5px; }
-  .strength-bars i {
-    flex: 1;
-    height: 4px;
-    border-radius: 3px;
-    background: var(--divider);
-    transition: background 0.35s ease;
-  }
-  .strength-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    margin-top: 0.35rem;
-    color: var(--text-faint);
-  }
+  .strength-bars i { flex: 1; height: 4px; border-radius: 3px; background: var(--divider); transition: background 0.35s ease; }
+  .strength-label { font-size: 0.75rem; font-weight: 600; margin-top: 0.35rem; color: var(--text-faint); }
   .strength[data-score="1"] .strength-label { color: var(--error); }
   .strength[data-score="2"] .strength-label { color: var(--warning); }
   .strength[data-score="3"] .strength-label { color: #facc15; }
   .strength[data-score="4"] .strength-label { color: var(--success); }
 
-  .reqs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.25rem 0.8rem;
-    margin-top: 0.5rem;
-  }
-  .req {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.74rem;
-    color: var(--text-faint);
-    transition: color 0.25s;
-  }
+  .reqs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.8rem; margin-top: 0.5rem; }
+  .req { display: flex; align-items: center; gap: 0.35rem; font-size: 0.74rem; color: var(--text-faint); transition: color 0.25s; }
   .req svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.5; transition: opacity 0.25s; }
   .req.ok { color: var(--success); }
   .req.ok svg { opacity: 1; }
 
-  /* ---------- Satır: hatırla / unuttum ---------- */
-  .row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    margin-top: -0.2rem;
-  }
-  .remember {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-dim);
-    cursor: pointer;
-    user-select: none;
-  }
+  .row { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; margin-top: -0.2rem; }
+  .remember { display: flex; align-items: center; gap: 0.5rem; color: var(--text-dim); cursor: pointer; user-select: none; }
   .remember input {
     appearance: none;
     width: 17px; height: 17px;
@@ -477,10 +513,7 @@
     transition: background 0.2s, border-color 0.2s;
     flex-shrink: 0;
   }
-  .remember input:checked {
-    background: var(--gradient);
-    border-color: transparent;
-  }
+  .remember input:checked { background: var(--gradient); border-color: transparent; }
   .remember input:checked::after {
     content: "";
     position: absolute;
@@ -493,23 +526,28 @@
   .remember:hover { color: var(--text); }
   .remember.invalid input { border-color: var(--error); }
 
-  a.link {
+  a.link, button.link-btn {
     color: #a5b4fc;
     text-decoration: none;
     font-weight: 500;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
     transition: color 0.2s;
   }
-  html[data-theme="light"] a.link { color: var(--accent-1); }
-  a.link:hover { color: #c7d2fe; text-decoration: underline; }
-  html[data-theme="light"] a.link:hover { color: var(--accent-2); }
+  html[data-theme="light"] a.link, html[data-theme="light"] button.link-btn { color: var(--accent-1); }
+  a.link:hover, button.link-btn:hover { color: #c7d2fe; text-decoration: underline; }
+  html[data-theme="light"] a.link:hover, html[data-theme="light"] button.link-btn:hover { color: var(--accent-2); }
 
-  /* ---------- Buton ---------- */
   .btn {
     position: relative;
     width: 100%;
     padding: 1rem;
     font: inherit;
-    font-size: 0.98rem;
+    font-size: 0.97rem;
     font-weight: 600;
     color: #fff;
     background: var(--gradient);
@@ -519,7 +557,7 @@
     overflow: hidden;
     transition: transform 0.18s, box-shadow 0.25s, filter 0.25s;
     box-shadow: 0 10px 28px rgba(124, 58, 237, 0.4);
-    margin-top: 0.3rem;
+    margin-top: 0.25rem;
   }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 15px 36px rgba(124, 58, 237, 0.55); }
   .btn:active { transform: translateY(0); filter: brightness(0.95); }
@@ -547,7 +585,6 @@
   .btn.loading .spinner { display: inline-block; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ---------- Geri linki (şifremi unuttum) ---------- */
   .back-link {
     display: inline-flex;
     align-items: center;
@@ -566,23 +603,38 @@
   .back-link:hover { color: var(--text); transform: translateX(-3px); }
   .back-link svg { width: 15px; height: 15px; }
 
-  /* ============================================================
-     SOSYAL GİRİŞ
-  ============================================================ */
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    color: var(--text-faint);
-    font-size: 0.8rem;
-    margin: 1.35rem 0 1rem;
+  .otp-row { display: flex; gap: 0.55rem; justify-content: center; }
+  .otp-row input {
+    width: 50px; height: 58px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    caret-color: var(--accent-2);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s, background 0.2s;
   }
-  .divider::before, .divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--divider);
+  .otp-row input:focus { border-color: var(--accent-1); box-shadow: 0 0 0 4px var(--focus-ring); transform: translateY(-3px); }
+  .otp-row input.filled { border-color: rgba(167, 139, 250, 0.6); }
+  .otp-row input:invalid { border-color: var(--input-border); }
+  .otp-meta { text-align: center; font-size: 0.84rem; color: var(--text-dim); }
+  .otp-demo { text-align: center; font-size: 0.76rem; color: var(--text-faint); }
+  .otp-demo code {
+    font-family: ui-monospace, monospace;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    color: #a78bfa;
   }
+  html[data-theme="light"] .otp-demo code { color: var(--accent-1); }
+
+  .divider { display: flex; align-items: center; gap: 0.9rem; color: var(--text-faint); font-size: 0.8rem; margin: 1.3rem 0 1rem; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--divider); }
 
   .socials { display: flex; gap: 0.7rem; }
   .social {
@@ -591,7 +643,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.8rem;
+    padding: 0.78rem;
     font: inherit;
     font-size: 0.87rem;
     font-weight: 500;
@@ -602,46 +654,25 @@
     cursor: pointer;
     transition: background 0.2s, transform 0.18s, border-color 0.2s;
   }
-  .social:hover {
-    background: var(--hover-bg);
-    border-color: var(--text-faint);
-    transform: translateY(-2px);
-  }
+  .social:hover { background: var(--hover-bg); border-color: var(--text-faint); transform: translateY(-2px); }
   .social svg { width: 18px; height: 18px; }
+  .social.loading { pointer-events: none; opacity: 0.65; }
 
-  .switch-view {
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.88rem;
-    margin-top: 1.4rem;
-  }
-  .signup-note {
-    text-align: center;
-    color: var(--text-faint);
-    font-size: 0.76rem;
-    margin-top: 1.1rem;
-    line-height: 1.6;
-  }
-  .signup-note a { color: var(--text-dim); }
+  .footer-note { text-align: center; color: var(--text-faint); font-size: 0.73rem; margin-top: 1.3rem; line-height: 1.6; }
+  .footer-note a { color: var(--text-dim); }
 
-  /* ============================================================
-     MESAJLAR & TOAST
-  ============================================================ */
   .msg {
     display: none;
     padding: 0.7rem 1rem;
     border-radius: var(--radius-sm);
     font-size: 0.85rem;
     font-weight: 500;
-    animation: msgIn 0.35s cubic-bezier(.22,1,.36,1);
+    animation: msgIn 0.35s var(--ease-out);
   }
   .msg.show { display: block; }
   .msg.error { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error); }
   .msg.success { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); }
-  @keyframes msgIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
   .shake { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97); }
   @keyframes shake {
     10%, 90% { transform: translateX(-2px); }
@@ -650,57 +681,20 @@
     40%, 60% { transform: translateX(6px); }
   }
 
-  .toast-wrap {
-    position: fixed;
-    top: 1.1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 50;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    pointer-events: none;
-  }
-  .toast {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.75rem 1.15rem;
-    font-size: 0.87rem;
-    font-weight: 500;
-    border-radius: 12px;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
-    animation: toastIn 0.45s cubic-bezier(.22,1.4,.36,1);
-  }
-  .toast.leaving { animation: toastOut 0.35s ease forwards; }
-  @keyframes toastIn {
-    from { opacity: 0; transform: translateY(-18px) scale(0.94); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  @keyframes toastOut {
-    to { opacity: 0; transform: translateY(-14px) scale(0.96); }
-  }
-  .toast.success { background: rgba(6, 60, 45, 0.85); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
-  .toast.error { background: rgba(70, 10, 25, 0.85); border: 1px solid rgba(251, 113, 133, 0.45); color: #fecdd3; }
-  .toast.info { background: rgba(30, 27, 75, 0.88); border: 1px solid rgba(167, 139, 250, 0.45); color: #ddd6fe; }
-  .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
-
-  /* ============================================================
-     DUYARLILIK & ERİŞİLEBİLİRLİK
-  ============================================================ */
-  @media (max-width: 480px) {
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: 1fr; max-width: 460px; }
+    .hero { display: none; }
     body { padding: 1rem; }
-    .card { padding: 2.1rem 1.4rem 1.6rem; }
+  }
+  @media (max-width: 480px) {
+    .card { padding: 2rem 1.4rem 1.5rem; }
     .aurora { filter: blur(65px); }
     .reqs { grid-template-columns: 1fr; }
+    .otp-row { gap: 0.4rem; }
+    .otp-row input { width: 44px; height: 52px; font-size: 1.2rem; }
   }
 
-  button:focus-visible, a:focus-visible, input:focus-visible + * {
-    outline: 2px solid #a78bfa;
-    outline-offset: 2px;
-  }
+  button:focus-visible, a:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -714,231 +708,252 @@
 </head>
 <body>
 
-<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="net" aria-hidden="true"></canvas>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-<div class="noise" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <button class="theme-toggle" id="themeToggle" aria-label="Açık / koyu tema arasında geçiş yap">
-  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-  </svg>
-  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"/>
-    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
 </button>
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
-<main class="card-wrap">
-  <div class="card anim-in" id="card">
-    <div class="spotlight" aria-hidden="true"></div>
+<div class="shell">
 
-    <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-        <path d="M2 17l10 5 10-5"/>
-        <path d="M2 12l10 5 10-5"/>
-      </svg>
+  <aside class="hero" aria-hidden="false">
+    <span class="badge"><span class="dot"></span> Yeni — yapay zekâ destekli hesap güvenliği</span>
+    <h1>Fikirlerinden <span class="grad-text">gerçeğe</span> giden en kısa yol.</h1>
+    <p class="lead">Nova, projelerini tek yerden yönetmeni sağlar. Hesabını oluştur, saniyeler içinde ilk projenle çalışmaya başla — kredi kartı gerekmez.</p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <div><b>Uçtan uca şifreleme</b><p>Verilerin yalnızca senin erişiminle korunur, anahtarlar sende kalır.</p></div>
+      </div>
+      <div class="feature">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <div><b>Işık hızında kurulum</b><p>2 dakikada ilk projen hazır, entegrasyonlar tek tıkla bağlanır.</p></div>
+      </div>
+      <div class="feature">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div><b>Gerçek zamanlı iş birliği</b><p>Ekibinle aynı belge üzerinde, milisaniyelik gecikmeyle çalış.</p></div>
+      </div>
     </div>
 
-    <h1 id="cardTitle">Tekrar Hoş Geldin</h1>
-    <p class="subtitle" id="cardSubtitle">Devam etmek için hesabına giriş yap</p>
-
-    <div class="tabs" id="tabs" data-active="login" role="tablist" aria-label="Giriş veya kayıt seçimi">
-      <div class="tab-indicator" aria-hidden="true"></div>
-      <button type="button" class="tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin">Giriş Yap</button>
-      <button type="button" class="tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="panelSignup">Kayıt Ol</button>
+    <div class="stats">
+      <div class="stat"><b>12K+</b><span>aktif kullanıcı</span></div>
+      <div class="stat"><b>%99,9</b><span>çalışma süresi</span></div>
+      <div class="stat"><b>4,9/5</b><span>kullanıcı puanı</span></div>
     </div>
 
-    <div class="msg" id="msg" role="alert"></div>
+    <figure class="testimonial">
+      <q>Nova'ya geçtikten sonra ekibimizin hız ikiye katlandı. Giriş akışı o kadar akıcı ki kullanıcılarımız fark etmeden kayıt oluyor.</q>
+      <figcaption class="t-author">
+        <span class="t-avatar" aria-hidden="true">EY</span>
+        <div><b>Elif Yılmaz</b><span>Ürün Lideri, Aurora Labs</span></div>
+      </figcaption>
+    </figure>
+  </aside>
 
-    <!-- ============ GİRİŞ PANELİ ============ -->
-    <form class="panel active" id="panelLogin" novalidate>
-      <div class="field" id="loginEmailField">
-        <input type="email" id="loginEmail" placeholder=" " autocomplete="email" />
-        <label for="loginEmail">E-posta adresi</label>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/>
-        </svg>
-        <p class="error-text">Geçerli bir e-posta adresi gir</p>
+  <main class="card-col">
+    <div class="card anim-in" id="card">
+      <div class="spotlight" aria-hidden="true"></div>
+
+      <div class="brand-row">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="brand-name">Nova<small>Hesap merkezi</small></div>
       </div>
 
-      <div class="field" id="loginPassField">
-        <input type="password" id="loginPass" placeholder=" " autocomplete="current-password" />
-        <label for="loginPass">Şifre</label>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        <button type="button" class="toggle-pass" data-target="loginPass" aria-label="Şifreyi göster veya gizle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-          </svg>
+      <h2 class="form-title" id="cardTitle">Tekrar Hoş Geldin</h2>
+      <p class="subtitle" id="cardSubtitle">Devam etmek için hesabına giriş yap</p>
+
+      <div class="tabs" id="tabs" data-active="login" role="tablist" aria-label="Giriş veya kayıt seçimi">
+        <div class="tab-indicator" aria-hidden="true"></div>
+        <button type="button" class="tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin">Giriş Yap</button>
+        <button type="button" class="tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="panelSignup">Kayıt Ol</button>
+      </div>
+
+      <div class="msg" id="msg" role="alert"></div>
+
+      <form class="panel active" id="panelLogin" novalidate>
+        <div class="field" id="loginEmailField">
+          <input type="email" id="loginEmail" placeholder=" " autocomplete="email" />
+          <label for="loginEmail">E-posta adresi</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg>
+          <p class="error-text">Geçerli bir e-posta adresi gir</p>
+        </div>
+
+        <div class="field" id="loginPassField">
+          <input type="password" id="loginPass" placeholder=" " autocomplete="current-password" />
+          <label for="loginPass">Şifre</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <button type="button" class="toggle-pass" data-target="loginPass" aria-label="Şifreyi göster veya gizle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <p class="error-text">Şifre en az 6 karakter olmalı</p>
+          <p class="caps-hint" id="capsHint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 7h-4v6h-6v-6H5l7-7z"/><path d="M6 21h12"/></svg>
+            Caps Lock açık görünüyor
+          </p>
+        </div>
+
+        <div class="row">
+          <label class="remember"><input type="checkbox" id="remember" /> Beni hatırla</label>
+          <button type="button" class="link-btn" id="forgotLink">Şifremi unuttum</button>
+        </div>
+
+        <button type="submit" class="btn" data-label="Giriş Yap">
+          <span class="shine" aria-hidden="true"></span>
+          <span class="btn-text">Giriş Yap</span><span class="spinner"></span>
         </button>
-        <p class="error-text">Şifre en az 6 karakter olmalı</p>
-        <p class="caps-hint" id="capsHint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l7 7h-4v6h-6v-6H5l7-7z"/><path d="M6 21h12"/>
-          </svg>
-          Caps Lock açık görünüyor
-        </p>
-      </div>
+      </form>
 
-      <div class="row">
-        <label class="remember">
-          <input type="checkbox" id="remember" />
-          Beni hatırla
-        </label>
-        <button type="button" class="link" id="forgotLink" style="background:none;border:none;padding:0;font:inherit;cursor:pointer">Şifremi unuttum</button>
-      </div>
+      <form class="panel" id="panelSignup" novalidate hidden>
+        <div class="field" id="nameField">
+          <input type="text" id="regName" placeholder=" " autocomplete="name" />
+          <label for="regName">Ad Soyad</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <p class="error-text">Adını yaz (en az 2 karakter)</p>
+        </div>
 
-      <button type="submit" class="btn" data-label="Giriş Yap">
-        <span class="shine" aria-hidden="true"></span>
-        <span class="btn-text">Giriş Yap</span><span class="spinner"></span>
-      </button>
-    </form>
+        <div class="field" id="regEmailField">
+          <input type="email" id="regEmail" placeholder=" " autocomplete="email" />
+          <label for="regEmail">E-posta adresi</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg>
+          <p class="error-text">Geçerli bir e-posta adresi gir</p>
+        </div>
 
-    <!-- ============ KAYIT PANELİ ============ -->
-    <form class="panel" id="panelSignup" novalidate hidden>
-      <div class="field" id="nameField">
-        <input type="text" id="regName" placeholder=" " autocomplete="name" />
-        <label for="regName">Ad Soyad</label>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-        </svg>
-        <p class="error-text">Adını yaz (en az 2 karakter)</p>
-      </div>
+        <div class="field" id="regPassField">
+          <input type="password" id="regPass" placeholder=" " autocomplete="new-password" />
+          <label for="regPass">Şifre oluştur</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <button type="button" class="toggle-pass" data-target="regPass" aria-label="Şifreyi göster veya gizle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <p class="error-text">Şifren tüm koşulları karşılamalı</p>
 
-      <div class="field" id="regEmailField">
-        <input type="email" id="regEmail" placeholder=" " autocomplete="email" />
-        <label for="regEmail">E-posta adresi</label>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/>
-        </svg>
-        <p class="error-text">Geçerli bir e-posta adresi gir</p>
-      </div>
-
-      <div class="field" id="regPassField">
-        <input type="password" id="regPass" placeholder=" " autocomplete="new-password" />
-        <label for="regPass">Şifre oluştur</label>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        <button type="button" class="toggle-pass" data-target="regPass" aria-label="Şifreyi göster veya gizle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-          </svg>
-        </button>
-        <p class="error-text">Şifren tüm koşulları karşılamalı</p>
-
-        <div class="strength" id="strength" data-score="0">
-          <div class="strength-bars"><i></i><i></i><i></i><i></i></div>
-          <p class="strength-label" id="strengthLabel">Şifre gücü</p>
-          <div class="reqs" aria-label="Şifre koşulları">
-            <span class="req" data-req="len"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>En az 8 karakter</span>
-            <span class="req" data-req="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Büyük + küçük harf</span>
-            <span class="req" data-req="digit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rakam içerir</span>
-            <span class="req" data-req="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sembol içerir</span>
+          <div class="strength" id="strength" data-score="0">
+            <div class="strength-bars"><i></i><i></i><i></i><i></i></div>
+            <p class="strength-label" id="strengthLabel">Şifre gücü</p>
+            <div class="reqs" aria-label="Şifre koşulları">
+              <span class="req" data-req="len"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>En az 8 karakter</span>
+              <span class="req" data-req="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Büyük + küçük harf</span>
+              <span class="req" data-req="digit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rakam içerir</span>
+              <span class="req" data-req="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sembol içerir</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="field" id="regPass2Field">
-        <input type="password" id="regPass2" placeholder=" " autocomplete="new-password" />
-        <label for="regPass2">Şifreyi onayla</label>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        <button type="button" class="toggle-pass" data-target="regPass2" aria-label="Şifreyi göster veya gizle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-          </svg>
+        <div class="field" id="regPass2Field">
+          <input type="password" id="regPass2" placeholder=" " autocomplete="new-password" />
+          <label for="regPass2">Şifreyi onayla</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <button type="button" class="toggle-pass" data-target="regPass2" aria-label="Şifreyi göster veya gizle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <p class="error-text">Şifreler eşleşmiyor</p>
+        </div>
+
+        <label class="remember" id="termsRow">
+          <input type="checkbox" id="terms" />
+          <span><a href="#" class="link">Kullanım koşulları</a>'nı ve <a href="#" class="link">gizlilik politikası</a>'nı okudum, kabul ediyorum</span>
+        </label>
+        <p class="error-text" id="termsError" style="display:none;margin-top:-0.5rem">Devam etmek için koşulları kabul etmelisin</p>
+
+        <button type="submit" class="btn" data-label="Hesap Oluştur">
+          <span class="shine" aria-hidden="true"></span>
+          <span class="btn-text">Hesap Oluştur</span><span class="spinner"></span>
         </button>
-        <p class="error-text">Şifreler eşleşmiyor</p>
-      </div>
+      </form>
 
-      <label class="remember" id="termsRow">
-        <input type="checkbox" id="terms" />
-        <span><a href="#" class="link">Kullanım koşulları</a>'nı ve <a href="#" class="link">gizlilik politikası</a>'nı okudum, kabul ediyorum</span>
-      </label>
-      <p class="error-text" id="termsError" style="display:none;margin-top:-0.5rem">Devam etmek için koşulları kabul etmelisin</p>
-
-      <button type="submit" class="btn" data-label="Hesap Oluştur">
-        <span class="shine" aria-hidden="true"></span>
-        <span class="btn-text">Hesap Oluştur</span><span class="spinner"></span>
-      </button>
-    </form>
-
-    <!-- ============ ŞİFREMİ UNUTTUM PANELİ ============ -->
-    <form class="panel" id="panelForgot" novalidate hidden>
-      <button type="button" class="back-link" id="backToLogin">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
-        </svg>
-        Girişe dön
-      </button>
-      <p class="subtitle" style="text-align:left;margin:0.2rem 0 0.4rem">
-        E-postanı gir, şifre sıfırlama bağlantısını sana gönderelim.
-      </p>
-
-      <div class="field" id="forgotEmailField">
-        <input type="email" id="forgotEmail" placeholder=" " autocomplete="email" />
-        <label for="forgotEmail">E-posta adresi</label>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/>
-        </svg>
-        <p class="error-text">Geçerli bir e-posta adresi gir</p>
-      </div>
-
-      <button type="submit" class="btn" data-label="Sıfırlama Bağlantısı Gönder">
-        <span class="shine" aria-hidden="true"></span>
-        <span class="btn-text">Sıfırlama Bağlantısı Gönder</span><span class="spinner"></span>
-      </button>
-    </form>
-
-    <!-- ============ SOSYAL & ALT ============ -->
-    <div id="socialBlock">
-      <div class="divider">veya şununla devam et</div>
-      <div class="socials">
-        <button type="button" class="social" data-provider="Google">
-          <svg viewBox="0 0 24 24">
-            <path fill="#EA4335" d="M12 5.04c1.7 0 3.22.59 4.42 1.74l3.29-3.29C17.73 1.63 15.09.5 12 .5 7.58.5 3.76 3.03 1.9 6.75l3.84 2.98C6.63 7.09 9.08 5.04 12 5.04z"/>
-            <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.53 5.53 0 0 1-2.4 3.62l3.72 2.89c2.18-2.01 3.72-4.98 3.72-8.7z"/>
-            <path fill="#FBBC05" d="M5.75 14.27A6.9 6.9 0 0 1 5.37 12c0-.79.14-1.55.37-2.27L1.9 6.75A11.5 11.5 0 0 0 .5 12c0 1.86.44 3.61 1.4 5.25l3.85-2.98z"/>
-            <path fill="#34A853" d="M12 23.5c3.09 0 5.69-1.02 7.58-2.77l-3.72-2.89c-1.03.7-2.35 1.11-3.86 1.11-2.92 0-5.37-2.05-6.26-4.68l-3.84 2.98C3.76 20.97 7.58 23.5 12 23.5z"/>
-          </svg>
-          Google
+      <form class="panel" id="panelForgot" novalidate hidden>
+        <button type="button" class="back-link" id="backToLogin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Girişe dön
         </button>
-        <button type="button" class="social" data-provider="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.77 1.05.77 2.13v3.16c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-          </svg>
-          GitHub
+        <p class="subtitle" style="text-align:left;margin:0.2rem 0 0.2rem">E-postanı gir, şifre sıfırlama bağlantısını sana gönderelim.</p>
+
+        <div class="field" id="forgotEmailField">
+          <input type="email" id="forgotEmail" placeholder=" " autocomplete="email" />
+          <label for="forgotEmail">E-posta adresi</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg>
+          <p class="error-text">Geçerli bir e-posta adresi gir</p>
+        </div>
+
+        <button type="submit" class="btn" data-label="Sıfırlama Bağlantısı Gönder">
+          <span class="shine" aria-hidden="true"></span>
+          <span class="btn-text">Sıfırlama Bağlantısı Gönder</span><span class="spinner"></span>
         </button>
+      </form>
+
+      <form class="panel" id="panelOtp" novalidate hidden>
+        <button type="button" class="back-link" id="backToSignup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Kayda dön
+        </button>
+
+        <div class="otp-row" id="otpRow">
+          <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Doğrulama kodu 1. hane" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 2. hane" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 3. hane" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 4. hane" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 5. hane" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 6. hane" />
+        </div>
+
+        <p class="otp-meta" id="otpMeta">6 haneli kodu e-postana gönderdik.</p>
+        <p class="otp-demo">Bu bir demo — doğrulama kodu: <code>123456</code></p>
+
+        <button type="submit" class="btn" data-label="Doğrula">
+          <span class="shine" aria-hidden="true"></span>
+          <span class="btn-text">Doğrula</span><span class="spinner"></span>
+        </button>
+
+        <p class="otp-meta" style="margin-top:0.1rem">
+          <button type="button" class="link-btn" id="resendBtn" disabled>Kodu tekrar gönder (<span id="resendTimer">30</span>s)</button>
+        </p>
+      </form>
+
+      <div id="socialBlock">
+        <div class="divider">veya şununla devam et</div>
+        <div class="socials">
+          <button type="button" class="social" data-provider="Google">
+            <svg viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5.04c1.7 0 3.22.59 4.42 1.74l3.29-3.29C17.73 1.63 15.09.5 12 .5 7.58.5 3.76 3.03 1.9 6.75l3.84 2.98C6.63 7.09 9.08 5.04 12 5.04z"/>
+              <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.53 5.53 0 0 1-2.4 3.62l3.72 2.89c2.18-2.01 3.72-4.98 3.72-8.7z"/>
+              <path fill="#FBBC05" d="M5.75 14.27A6.9 6.9 0 0 1 5.37 12c0-.79.14-1.55.37-2.27L1.9 6.75A11.5 11.5 0 0 0 .5 12c0 1.86.44 3.61 1.4 5.25l3.85-2.98z"/>
+              <path fill="#34A853" d="M12 23.5c3.09 0 5.69-1.02 7.58-2.77l-3.72-2.89c-1.03.7-2.35 1.11-3.86 1.11-2.92 0-5.37-2.05-6.26-4.68l-3.84 2.98C3.76 20.97 7.58 23.5 12 23.5z"/>
+            </svg>
+            Google
+          </button>
+          <button type="button" class="social" data-provider="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.77 1.05.77 2.13v3.16c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            GitHub
+          </button>
+        </div>
+        <p class="footer-note">Devam ederek <a href="#">Kullanım Koşulları</a>'nı ve <a href="#">Gizlilik Politikası</a>'nı kabul etmiş olursun.</p>
       </div>
-      <p class="signup-note">
-        Devam ederek <a href="#">Kullanım Koşulları</a>'nı ve <a href="#">Gizlilik Politikası</a>'nı kabul etmiş olursun.
-      </p>
     </div>
-  </div>
-</main>
+  </main>
+</div>
 
 <script>
 (function () {
   "use strict";
 
-  /* ============================================================
-     YARDIMCILAR
-  ============================================================ */
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DEMO_OTP = "123456";
 
-  /* ============================================================
-     TEMA
-  ============================================================ */
   const rootEl = document.documentElement;
   const savedTheme = localStorage.getItem("theme");
   if (savedTheme === "light" || savedTheme === "dark") rootEl.dataset.theme = savedTheme;
@@ -948,9 +963,6 @@
     localStorage.setItem("theme", rootEl.dataset.theme);
   });
 
-  /* ============================================================
-     TOAST
-  ============================================================ */
   const toastWrap = $("#toastWrap");
   const toastIcons = {
     success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
@@ -970,76 +982,153 @@
     }, 3200);
   }
 
-  /* ============================================================
-     YILDIZ PARÇACIK ARKA PLANI
-  ============================================================ */
-  const canvas = $("#stars");
-  const ctx = canvas.getContext("2d");
-  let stars = [];
-  let W = 0, H = 0;
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  const netCanvas = $("#net");
+  const nctx = netCanvas.getContext("2d");
+  let nodes = [];
+  let NW = 0, NH = 0;
 
-  function resizeCanvas() {
-    W = canvas.width = window.innerWidth * devicePixelRatio;
-    H = canvas.height = window.innerHeight * devicePixelRatio;
-    canvas.style.width = window.innerWidth + "px";
-    canvas.style.height = window.innerHeight + "px";
-    const count = Math.min(140, Math.floor((window.innerWidth * window.innerHeight) / 11000));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: (Math.random() * 1.4 + 0.4) * devicePixelRatio,
-      base: Math.random() * 0.5 + 0.25,
-      tw: Math.random() * Math.PI * 2,
-      twSpeed: Math.random() * 0.02 + 0.005,
-      vx: (Math.random() - 0.5) * 0.12 * devicePixelRatio,
-      vy: (Math.random() - 0.5) * 0.12 * devicePixelRatio,
-      depth: Math.random() * 0.8 + 0.2
+  function resizeNet() {
+    NW = netCanvas.width = window.innerWidth * devicePixelRatio;
+    NH = netCanvas.height = window.innerHeight * devicePixelRatio;
+    netCanvas.style.width = window.innerWidth + "px";
+    netCanvas.style.height = window.innerHeight + "px";
+    const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 16000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * NW,
+      y: Math.random() * NH,
+      vx: (Math.random() - 0.5) * 0.35 * devicePixelRatio,
+      vy: (Math.random() - 0.5) * 0.35 * devicePixelRatio,
+      r: (Math.random() * 1.6 + 0.8) * devicePixelRatio
     }));
   }
 
-  function tick() {
-    ctx.clearRect(0, 0, W, H);
-    mouse.x += (mouse.tx - mouse.x) * 0.04;
-    mouse.y += (mouse.ty - mouse.y) * 0.04;
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
-    for (const s of stars) {
-      s.x += s.vx;
-      s.y += s.vy;
-      s.tw += s.twSpeed;
-      if (s.x < 0) s.x = W; else if (s.x > W) s.x = 0;
-      if (s.y < 0) s.y = H; else if (s.y > H) s.y = 0;
+  function netTick() {
+    nctx.clearRect(0, 0, NW, NH);
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
 
-      const a = s.base + Math.sin(s.tw) * 0.28;
-      const px = s.x + mouse.x * s.depth * 22 * devicePixelRatio;
-      const py = s.y + mouse.y * s.depth * 22 * devicePixelRatio;
+    const linkDist = 130 * devicePixelRatio;
 
-      ctx.beginPath();
-      ctx.arc(px, py, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255," + Math.max(0.05, a).toFixed(3) + ")";
-      ctx.fill();
+    for (const n of nodes) {
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > NW) n.vx *= -1;
+      if (n.y < 0 || n.y > NH) n.vy *= -1;
+
+      const px = n.x + mouse.x * 14 * devicePixelRatio;
+      const py = n.y + mouse.y * 14 * devicePixelRatio;
+      n._px = px;
+      n._py = py;
     }
-    if (!prefersReduced) requestAnimationFrame(tick);
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const dx = a._px - b._px, dy = a._py - b._py;
+        const dist = Math.hypot(dx, dy);
+        if (dist < linkDist) {
+          const alpha = (1 - dist / linkDist) * 0.22;
+          nctx.beginPath();
+          nctx.moveTo(a._px, a._py);
+          nctx.lineTo(b._px, b._py);
+          nctx.strokeStyle = "rgba(139, 122, 255," + alpha.toFixed(3) + ")";
+          nctx.lineWidth = devicePixelRatio;
+          nctx.stroke();
+        }
+      }
+    }
+
+    for (const n of nodes) {
+      nctx.beginPath();
+      nctx.arc(n._px, n._py, n.r, 0, Math.PI * 2);
+      nctx.fillStyle = "rgba(165, 180, 252, 0.55)";
+      nctx.fill();
+    }
+
+    if (!prefersReduced) requestAnimationFrame(netTick);
   }
 
-  if (!prefersReduced) {
-    resizeCanvas();
-    tick();
-    window.addEventListener("resize", resizeCanvas);
-    window.addEventListener("mousemove", (e) => {
-      mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2;
-    }, { passive: true });
-  } else {
-    resizeCanvas();
-    tick();
+  resizeNet();
+  netTick();
+  window.addEventListener("resize", resizeNet);
+  window.addEventListener("mousemove", (e) => {
+    mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  const confCanvas = $("#confetti");
+  const cctx = confCanvas.getContext("2d");
+  let pieces = [];
+  let confettiRunning = false;
+
+  function resizeConfetti() {
+    confCanvas.width = window.innerWidth * devicePixelRatio;
+    confCanvas.height = window.innerHeight * devicePixelRatio;
+    confCanvas.style.width = window.innerWidth + "px";
+    confCanvas.style.height = window.innerHeight + "px";
+  }
+  resizeConfetti();
+  window.addEventListener("resize", resizeConfetti);
+
+  const CONF_COLORS = ["#a78bfa", "#22d3ee", "#f472b6", "#facc15", "#34d399", "#818cf8"];
+
+  function fireConfetti() {
+    if (prefersReduced) return;
+    const W = confCanvas.width, H = confCanvas.height;
+    pieces = [];
+    for (let i = 0; i < 170; i++) {
+      pieces.push({
+        x: W * (0.3 + Math.random() * 0.4),
+        y: H * 0.18,
+        vx: (Math.random() - 0.5) * 11 * devicePixelRatio,
+        vy: (Math.random() * -9 - 3) * devicePixelRatio,
+        w: (5 + Math.random() * 6) * devicePixelRatio,
+        h: (3 + Math.random() * 4) * devicePixelRatio,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        color: CONF_COLORS[Math.floor(Math.random() * CONF_COLORS.length)],
+        life: 1
+      });
+    }
+    if (!confettiRunning) {
+      confettiRunning = true;
+      confettiTick();
+    }
   }
 
-  /* ============================================================
-     KART: SPOTLIGHT + 3D TILT
-  ============================================================ */
+  function confettiTick() {
+    const H = confCanvas.height;
+    cctx.clearRect(0, 0, confCanvas.width, H);
+    let alive = false;
+    for (const p of pieces) {
+      p.vy += 0.32 * devicePixelRatio;
+      p.vx *= 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      if (p.y > H * 0.8) p.life -= 0.02;
+      if (p.life > 0 && p.y < H) {
+        alive = true;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.globalAlpha = Math.max(0, p.life);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
+      }
+    }
+    if (alive) {
+      requestAnimationFrame(confettiTick);
+    } else {
+      confettiRunning = false;
+      cctx.clearRect(0, 0, confCanvas.width, H);
+    }
+  }
+
   const card = $("#card");
-
   card.addEventListener("animationend", () => card.classList.remove("anim-in"), { once: true });
 
   if (!prefersReduced && window.matchMedia("(hover: hover)").matches) {
@@ -1049,32 +1138,38 @@
       const ry = (e.clientY - rect.top) / rect.height;
       card.style.setProperty("--mx", (rx * 100).toFixed(2) + "%");
       card.style.setProperty("--my", (ry * 100).toFixed(2) + "%");
-      card.style.transform =
-        "rotateY(" + ((rx - 0.5) * 7).toFixed(2) + "deg) rotateX(" + ((0.5 - ry) * 7).toFixed(2) + "deg)";
+      card.style.transform = "rotateY(" + ((rx - 0.5) * 5).toFixed(2) + "deg) rotateX(" + ((0.5 - ry) * 5).toFixed(2) + "deg)";
     });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
   }
 
-  /* ============================================================
-     GÖRÜNÜM YÖNETİMİ (giriş / kayıt / şifremi unuttum)
-  ============================================================ */
   const tabs = $("#tabs");
   const tabLogin = $("#tabLogin");
   const tabSignup = $("#tabSignup");
   const panels = {
     login: $("#panelLogin"),
     signup: $("#panelSignup"),
-    forgot: $("#panelForgot")
+    forgot: $("#panelForgot"),
+    otp: $("#panelOtp")
   };
-  const titles = {
-    login: { title: "Tekrar Hoş Geldin", subtitle: "Devam etmek için hesabına giriş yap" },
-    signup: { title: "Aramıza Katıl", subtitle: "Saniyeler içinde hesabını oluştur" },
-    forgot: { title: "Şifreni Mi Unuttun?", subtitle: "Merak etme, hepimizin başına gelir" }
+  const greeting = (() => {
+    const h = new Date().getHours();
+    if (h < 6) return "İyi geceler";
+    if (h < 12) return "Günaydın";
+    if (h < 18) return "İyi günler";
+    return "İyi akşamlar";
+  })();
+
+  const viewText = {
+    login: { title: "Tekrar Hoş Geldin", sub: greeting + " — devam etmek için hesabına giriş yap" },
+    signup: { title: "Aramıza Katıl", sub: "Saniyeler içinde hesabını oluştur" },
+    forgot: { title: "Şifreni Mi Unuttun?", sub: "Merak etme, hepimizin başına gelir" },
+    otp: { title: "E-postanı Doğrula", sub: "" }
   };
+
+  const tabsEl = $("#tabs");
   const socialBlock = $("#socialBlock");
-  const msg = $("#msg");
+  const msg = $("#card") ? $("#msg") : null;
   let currentView = "login";
 
   function setView(view, dir) {
@@ -1083,22 +1178,30 @@
       const active = name === view;
       panel.hidden = !active;
       panel.classList.toggle("active", active);
-      panel.classList.toggle("panel", true);
-      if (active) {
-        panel.removeAttribute("data-dir");
-        if (dir === "back") panel.setAttribute("data-dir", "back");
-      }
+      panel.removeAttribute("data-dir");
+      if (active && dir === "back") panel.setAttribute("data-dir", "back");
     });
-    const isAuth = view !== "forgot";
-    tabs.style.display = isAuth ? "grid" : "none";
+    const isAuth = view === "login" || view === "signup";
+    tabsEl.style.display = isAuth ? "grid" : "none";
     socialBlock.style.display = isAuth ? "block" : "none";
-    tabs.dataset.active = view === "signup" ? "signup" : "login";
+    tabsEl.dataset.active = view === "signup" ? "signup" : "login";
     tabLogin.classList.toggle("active", view === "login");
     tabSignup.classList.toggle("active", view === "signup");
     tabLogin.setAttribute("aria-selected", view === "login");
     tabSignup.setAttribute("aria-selected", view === "signup");
-    $("#cardTitle").textContent = titles[view].title;
-    $("#cardSubtitle").textContent = titles[view].subtitle;
+
+    const t = $("#cardTitle"), s = $("#cardSubtitle");
+    t.textContent = viewText[view].title;
+    if (view === "otp") {
+      const email = $("#regEmail").value.trim();
+      s.textContent = email
+        ? email + " adresine 6 haneli bir kod gönderdik."
+        : "E-posta adresine 6 haneli bir kod gönderdik.";
+      const first = $("#otpRow input");
+      if (first) setTimeout(() => first.focus(), 320);
+    } else {
+      s.textContent = viewText[view].sub;
+    }
     hideMsg();
     currentView = view;
   }
@@ -1107,17 +1210,13 @@
   tabSignup.addEventListener("click", () => setView("signup"));
   $("#forgotLink").addEventListener("click", () => setView("forgot"));
   $("#backToLogin").addEventListener("click", () => setView("login", "back"));
+  $("#backToSignup").addEventListener("click", () => setView("signup", "back"));
 
-  /* ============================================================
-     MESAJ KUTUSU
-  ============================================================ */
   function showMessage(text, type) {
     msg.textContent = text;
     msg.className = "msg show " + type;
   }
-  function hideMsg() {
-    msg.className = "msg";
-  }
+  function hideMsg() { msg.className = "msg"; }
 
   function shakeForm(form) {
     form.classList.remove("shake");
@@ -1125,20 +1224,13 @@
     form.classList.add("shake");
   }
 
-  /* ============================================================
-     DOĞRULAMA YARDIMCILARI
-  ============================================================ */
   function setInvalid(field, invalid) {
     field.classList.toggle("invalid", invalid);
   }
-
   function bindClear(input, field) {
     input.addEventListener("input", () => setInvalid(field, false));
   }
 
-  /* ============================================================
-     ŞİFRE GÖSTER / GİZLE
-  ============================================================ */
   $$(".toggle-pass").forEach((btn) => {
     btn.addEventListener("click", () => {
       const input = document.getElementById(btn.dataset.target);
@@ -1149,9 +1241,6 @@
     });
   });
 
-  /* ============================================================
-     CAPS LOCK UYARISI
-  ============================================================ */
   const capsHint = $("#capsHint");
   const loginPass = $("#loginPass");
   ["keydown", "keyup"].forEach((evt) =>
@@ -1161,9 +1250,6 @@
   );
   loginPass.addEventListener("blur", () => capsHint.classList.remove("show"));
 
-  /* ============================================================
-     ŞİFRE GÜCÜ ÖLÇER
-  ============================================================ */
   const regPass = $("#regPass");
   const strength = $("#strength");
   const strengthLabel = $("#strengthLabel");
@@ -1189,12 +1275,20 @@
     return { checks, score };
   }
 
+  function paintStrengthBars(score) {
+    const colors = { 1: "#fb7185", 2: "#fbbf24", 3: "#facc15", 4: "#34d399" };
+    strengthBars.forEach((bar, i) => {
+      bar.style.background = i < score ? colors[score] : "";
+    });
+  }
+
   regPass.addEventListener("input", () => {
     const value = regPass.value;
     if (!value) {
       strength.classList.remove("show");
       strength.dataset.score = "0";
       strengthLabel.textContent = "Şifre gücü";
+      paintStrengthBars(0);
       for (const k in reqEls) reqEls[k].classList.remove("ok");
       return;
     }
@@ -1202,13 +1296,11 @@
     strength.classList.add("show");
     strength.dataset.score = String(score);
     strengthLabel.textContent = SCORE_LABELS[score];
+    paintStrengthBars(score);
     for (const k in reqEls) reqEls[k].classList.toggle("ok", checks[k]);
   });
   bindClear(regPass, $("#regPassField"));
 
-  /* ============================================================
-     GİRİŞ FORMU
-  ============================================================ */
   const loginForm = $("#panelLogin");
   const loginEmail = $("#loginEmail");
   bindClear(loginEmail, $("#loginEmailField"));
@@ -1232,6 +1324,7 @@
     }
 
     submitWithLoading(loginForm, () => {
+      fireConfetti();
       showToast("Giriş başarılı. Hoş geldin! 🎉", "success");
       showMessage("Giriş başarılı! Yönlendiriliyorsun…", "success");
       loginForm.reset();
@@ -1239,9 +1332,6 @@
     });
   });
 
-  /* ============================================================
-     KAYIT FORMU
-  ============================================================ */
   const signupForm = $("#panelSignup");
   const regName = $("#regName");
   const regEmail = $("#regEmail");
@@ -1274,7 +1364,7 @@
       strength.classList.add("show");
       valid = false;
     }
-    if (regPass2.value !== regPass.value || !regPass2.value) {
+    if (!regPass2.value || regPass2.value !== regPass.value) {
       setInvalid($("#regPass2Field"), true);
       valid = false;
     }
@@ -1291,19 +1381,17 @@
     }
 
     submitWithLoading(signupForm, () => {
-      showToast("Hesabın oluşturuldu. Aramıza hoş geldin, " + regName.value.trim().split(" ")[0] + "! ✨", "success");
-      showMessage("Hesabın hazır! Şimdi giriş yapabilirsin.", "success");
+      showToast("Doğrulama kodu e-postana gönderildi. 📬", "success");
+      startResendCountdown();
+      setView("otp");
       signupForm.reset();
       strength.classList.remove("show");
       strength.dataset.score = "0";
+      paintStrengthBars(0);
       for (const k in reqEls) reqEls[k].classList.remove("ok");
-      setTimeout(() => setView("login"), 900);
     });
   });
 
-  /* ============================================================
-     ŞİFREMİ UNUTTUM FORMU
-  ============================================================ */
   const forgotForm = $("#panelForgot");
   const forgotEmail = $("#forgotEmail");
   bindClear(forgotEmail, $("#forgotEmailField"));
@@ -1322,9 +1410,105 @@
     });
   });
 
-  /* ============================================================
-     YÜKLENİYOR DURUMU
-  ============================================================ */
+  const otpInputs = $$("#otpRow input");
+  const resendBtn = $("#resendBtn");
+  const resendTimerEl = $("#resendTimer");
+  let resendCountdown = 0;
+  let resendInterval = null;
+
+  function startResendCountdown() {
+    clearInterval(resendInterval);
+    resendCountdown = 30;
+    resendBtn.disabled = true;
+    resendTimerEl.textContent = resendCountdown;
+    resendInterval = setInterval(() => {
+      resendCountdown--;
+      resendTimerEl.textContent = resendCountdown;
+      if (resendCountdown <= 0) {
+        clearInterval(resendInterval);
+        resendBtn.disabled = false;
+        resendBtn.textContent = "Kodu tekrar gönder";
+      }
+    }, 1000);
+  }
+
+  resendBtn.addEventListener("click", () => {
+    if (resendBtn.disabled) return;
+    showToast("Yeni kod e-postana gönderildi. 📬", "info");
+    otpInputs.forEach((i) => { i.value = ""; i.classList.remove("filled"); });
+    otpInputs[0].focus();
+    startResendCountdown();
+  });
+
+  function otpValue() {
+    return otpInputs.map((i) => i.value).join("");
+  }
+
+  otpInputs.forEach((input, idx) => {
+    input.addEventListener("input", () => {
+      input.value = input.value.replace(/\D/g, "").slice(-1);
+      input.classList.toggle("filled", !!input.value);
+      if (input.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+      if (otpValue().length === 6) $("#panelOtp .btn").click();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && !input.value && idx > 0) {
+        otpInputs[idx - 1].focus();
+        otpInputs[idx - 1].value = "";
+        otpInputs[idx - 1].classList.remove("filled");
+        e.preventDefault();
+      }
+      if (e.key === "ArrowLeft" && idx > 0) otpInputs[idx - 1].focus();
+      if (e.key === "ArrowRight" && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+    });
+    input.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const pasted = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+      if (!pasted) return;
+      pasted.split("").forEach((ch, i) => {
+        if (otpInputs[i]) {
+          otpInputs[i].value = ch;
+          otpInputs[i].classList.add("filled");
+        }
+      });
+      otpInputs[Math.min(pasted.length, 5)].focus();
+      if (otpValue().length === 6) $("#panelOtp .btn").click();
+    });
+  });
+
+  $("#panelOtp").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const code = otpValue();
+    if (code.length < 6) {
+      showToast("6 haneli kodun tamamını gir.", "error");
+      shakeForm($("#panelOtp"));
+      return;
+    }
+    const btn = $("#panelOtp .btn");
+    const textEl = $(".btn-text", btn);
+    btn.classList.add("loading");
+    textEl.textContent = "Doğrulanıyor…";
+    hideMsg();
+
+    setTimeout(() => {
+      btn.classList.remove("loading");
+      textEl.textContent = btn.dataset.label;
+      if (code === DEMO_OTP) {
+        fireConfetti();
+        showToast("E-postan doğrulandı. Hesabın hazır! ✨", "success");
+        setView("login", "back");
+        otpInputs.forEach((i) => { i.value = ""; i.classList.remove("filled"); });
+        clearInterval(resendInterval);
+        resendBtn.disabled = true;
+      } else {
+        showToast("Kod hatalı. Tekrar dene.", "error");
+        shakeForm($("#panelOtp"));
+        otpInputs.forEach((i) => { i.value = ""; i.classList.remove("filled"); });
+        otpInputs[0].focus();
+      }
+    }, 1300);
+  });
+
   function submitWithLoading(form, onDone) {
     const btn = $(".btn", form);
     const textEl = $(".btn-text", btn);
@@ -1339,12 +1523,13 @@
     }, 1400);
   }
 
-  /* ============================================================
-     SOSYAL GİRİŞ
-  ============================================================ */
   $$(".social").forEach((btn) => {
     btn.addEventListener("click", () => {
-      showToast(btn.dataset.provider + " ile giriş yakında eklenecek.", "info");
+      btn.classList.add("loading");
+      setTimeout(() => {
+        btn.classList.remove("loading");
+        showToast(btn.dataset.provider + " ile giriş yakında eklenecek.", "info");
+      }, 900);
     });
   });
 })();
