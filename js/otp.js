@@ -12,7 +12,6 @@
   const row = $("#otpRow");
   const meta = $("#otpMeta");
   const resendBtn = $("#resend");
-  const resendT = $("#resendT");
 
   const inputs = Array.from({ length: 6 }, (_, i) => {
     const input = el("input");
@@ -20,7 +19,7 @@
     input.inputMode = "numeric";
     input.maxLength = 1;
     input.setAttribute("autocomplete", i ? "off" : "one-time-code");
-    input.setAttribute("aria-label", `Doğrulama kodu ${i + 1}. hane`);
+    input.setAttribute("aria-label", Nova.t("otp.digit", { n: i + 1 }));
     row.append(input);
     return input;
   });
@@ -37,40 +36,53 @@
   let attempts = 0;
   let resendTimer = null;
   let lockTimer = null;
+  let locked = false;
+  let resendLeft = 0;
+
+  function resendLabel() {
+    resendBtn.textContent = resendBtn.disabled
+      ? Nova.t("otp.resend.wait", { s: resendLeft })
+      : Nova.t("otp.resend.ready");
+  }
 
   function startResend() {
     clearInterval(resendTimer);
-    let left = 30;
+    resendLeft = 30;
     resendBtn.disabled = true;
-    resendT.textContent = left;
+    resendLabel();
     resendTimer = setInterval(() => {
-      resendT.textContent = --left;
-      if (left <= 0) {
+      resendLeft--;
+      resendLabel();
+      if (resendLeft <= 0) {
         clearInterval(resendTimer);
         resendBtn.disabled = false;
+        resendLabel();
       }
     }, 1000);
   }
 
   function lock() {
+    locked = true;
     row.classList.add("locked");
     let left = LOCK_SECONDS;
-    const update = () => {
-      meta.textContent = `Çok fazla deneme yaptın. ${left} saniye sonra tekrar dene.`;
+    const render = () => {
+      meta.textContent = Nova.t("otp.locked", { s: left });
       meta.classList.add("danger");
     };
-    update();
+    render();
     lockTimer = setInterval(() => {
-      if (--left <= 0) {
+      left--;
+      if (left <= 0) {
         clearInterval(lockTimer);
+        locked = false;
         attempts = 0;
         row.classList.remove("locked");
         meta.classList.remove("danger");
-        meta.textContent = "6 haneli kodu e-postana gönderdik.";
+        meta.textContent = Nova.t("otp.meta");
         inputs[0].focus();
         return;
       }
-      update();
+      render();
     }, 1000);
   }
 
@@ -106,7 +118,7 @@
 
   resendBtn.onclick = () => {
     if (resendBtn.disabled) return;
-    Nova.toast("Yeni kod e-postana gönderildi. 📬", "info");
+    Nova.toast(Nova.t("t.newCode"), "info");
     resetInputs();
     inputs[0].focus();
     startResend();
@@ -114,31 +126,33 @@
 
   panels.otp.onsubmit = (e) => {
     e.preventDefault();
-    if (row.classList.contains("locked")) return;
+    if (locked) return;
     const code = value();
     if (code.length < 6) {
-      Nova.toast("6 haneli kodun tamamını gir.", "error");
+      Nova.toast(Nova.t("t.otpShort"), "error");
       shake(panels.otp);
       return;
     }
     const btn = $(".btn", panels.otp);
+    const label = $("span", btn);
     btn.classList.add("loading");
-    $("span", btn).textContent = "Doğrulanıyor…";
+    label.textContent = Nova.t("busy.otp");
     setTimeout(() => {
       btn.classList.remove("loading");
-      $("span", btn).textContent = btn.dataset.label;
+      label.textContent = Nova.t(label.dataset.i18n);
       if (code === OTP_DEMO) {
-        Nova.toast("E-postan doğrulandı. Hesabın hazır! ✨", "success");
+        Nova.toast(Nova.t("t.otpOk"), "success");
         resetInputs();
         clearInterval(resendTimer);
         resendBtn.disabled = true;
         attempts = 0;
-        showDone("Hesabın hazır ✨", "E-postan doğrulandı. Şimdi giriş yapabilirsin.", "login");
+        Nova.confetti();
+        showDone("otp", "login");
         return;
       }
       attempts++;
       Nova.toast(
-        attempts >= MAX_ATTEMPTS ? "Hesap 30 saniye kilitlendi." : "Kod hatalı. Kalan deneme: " + (MAX_ATTEMPTS - attempts),
+        attempts >= MAX_ATTEMPTS ? Nova.t("t.otpLocked") : Nova.t("t.otpWrong", { n: MAX_ATTEMPTS - attempts }),
         "error"
       );
       resetInputs();
@@ -147,5 +161,13 @@
     }, 1300);
   };
 
-  window.Nova.otp = { startResend };
+  Nova.onLang(() => {
+    if (!locked) meta.textContent = Nova.t("otp.meta");
+    resendLabel();
+    inputs.forEach((input, i) =>
+      input.setAttribute("aria-label", Nova.t("otp.digit", { n: i + 1 }))
+    );
+  });
+
+  Nova.otp = { startResend };
 })();

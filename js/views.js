@@ -1,7 +1,8 @@
 (function () {
   "use strict";
 
-  const { $, greeting } = window.Nova;
+  const Nova = window.Nova;
+  const { $, $$, greeting } = Nova;
 
   const panels = {
     login: $("#f-login"),
@@ -14,24 +15,29 @@
   const doneView = $("#done");
   const msg = $("#msg");
 
-  const TEXT = {
-    login: { t: "Tekrar Hoş Geldin", s: greeting() + " — devam etmek için hesabına giriş yap" },
-    signup: { t: "Aramıza Katıl", s: "30 saniyede hesabını oluştur" },
-    forgot: { t: "Şifreni Mi Unuttun?", s: "Merak etme, hepimizin başına gelir" },
-    otp: { t: "E-postanı Doğrula", s: "" }
-  };
-
   let current = "login";
 
-  function setTitle(viewKey) {
-    $("#title").textContent = TEXT[viewKey].t;
-    if (viewKey === "otp") {
-      const email = $("#regEmail").value.trim();
-      $("#subtitle").textContent =
-        (email ? email + " adresine" : "E-posta adresine") + " 6 haneli bir kod gönderdik.";
-    } else {
-      $("#subtitle").textContent = TEXT[viewKey].s;
-    }
+  function title(viewKey) {
+    return viewKey === "login"
+      ? Nova.t("login.title")
+      : viewKey === "signup"
+        ? Nova.t("signup.title")
+        : viewKey === "forgot"
+          ? Nova.t("forgot.title")
+          : Nova.t("otp.title");
+  }
+
+  function subtitle(viewKey) {
+    if (viewKey === "login") return Nova.t("login.sub", { g: greeting() });
+    if (viewKey === "signup") return Nova.t("signup.sub");
+    if (viewKey === "forgot") return Nova.t("forgot.sub");
+    const email = $("#regEmail").value.trim();
+    return Nova.t("otp.subtitle", { m: email ? email : Nova.t("f.email") });
+  }
+
+  function renderText() {
+    $("#title").textContent = current === "done" ? "" : title(current);
+    $("#subtitle").textContent = current === "done" ? "" : subtitle(current);
   }
 
   function setView(viewKey) {
@@ -50,13 +56,13 @@
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-selected", active);
     });
-    setTitle(viewKey);
-    clearMsg();
     current = viewKey;
+    renderText();
+    clearMsg();
     if (viewKey === "otp") setTimeout(() => $(".otp input").focus(), 320);
   }
 
-  function showDone(title, text, thenView) {
+  function showDone(doneKey, thenView) {
     Object.values(panels).forEach((panel) => {
       panel.hidden = true;
       panel.classList.remove("active");
@@ -65,8 +71,8 @@
     socialBlock.style.display = "none";
     doneView.classList.add("active", "play");
     doneView.setAttribute("aria-hidden", "false");
-    $("#doneTitle").textContent = title;
-    $("#doneText").textContent = text;
+    $("#doneTitle").textContent = Nova.t("done." + doneKey + ".title");
+    $("#doneText").textContent = Nova.t("done." + doneKey + ".text");
     $("#title").textContent = "";
     $("#subtitle").textContent = "";
     clearMsg();
@@ -86,5 +92,7 @@
     msg.className = "msg";
   }
 
-  window.Nova.views = { panels, tabsEl, socialBlock, TEXT, setView, showDone, setMsg, clearMsg };
+  Nova.onLang(() => renderText());
+
+  Nova.views = { panels, tabsEl, socialBlock, setView, showDone, setMsg, clearMsg, refresh: renderText };
 })();

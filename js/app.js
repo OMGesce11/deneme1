@@ -1,10 +1,12 @@
 (function () {
   "use strict";
 
-  const { $ } = window.Nova;
+  const { $, $$ } = window.Nova;
   const { setView } = window.Nova.views;
 
+  window.Nova.initI18n();
   window.Nova.initTheme();
+  window.Nova.views.refresh();
 
   $$("#tabs .tab").forEach((tab) => {
     tab.addEventListener("click", () => setView(tab.dataset.view));
@@ -19,7 +21,7 @@
       btn.classList.add("loading");
       setTimeout(() => {
         btn.classList.remove("loading");
-        window.Nova.toast(btn.dataset.p + " ile giriş yakında eklenecek.", "info");
+        window.Nova.toast(window.Nova.t("t.social", { p: btn.dataset.p }), "info");
       }, 900);
     });
   });

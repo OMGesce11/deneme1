@@ -3,7 +3,6 @@
 
   const { $, $$ } = window.Nova;
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const LABELS = ["Şifre gücü", "Zayıf", "Orta", "İyi", "Güçlü"];
 
   function pwScore(value) {
     const checks = {
@@ -21,14 +20,14 @@
     if (!value) {
       strength.classList.remove("show");
       strength.dataset.s = "0";
-      $("p", strength).textContent = LABELS[0];
+      $("p", strength).textContent = Nova.t("strength.0");
       $$(".req", strength).forEach((r) => r.classList.remove("ok"));
       return;
     }
     const { checks, score } = pwScore(value);
     strength.classList.add("show");
     strength.dataset.s = String(score);
-    $("p", strength).textContent = LABELS[score];
+    $("p", strength).textContent = Nova.t("strength." + score);
     Object.keys(checks).forEach((key) =>
       $(`[data-req="${key}"]`, strength).classList.toggle("ok", checks[key])
     );
