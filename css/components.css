@@ -1,0 +1,459 @@
+.field {
+  position: relative;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.95rem 1rem 0.85rem 3rem;
+  font: 500 0.95rem var(--f);
+  color: var(--ink);
+  background: var(--field);
+  border: var(--bw) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--hard);
+  outline: none;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.field input::placeholder {
+  color: transparent;
+}
+
+.field label {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  pointer-events: none;
+  transition: all 0.18s;
+}
+
+.field label svg {
+  width: 17px;
+  height: 17px;
+}
+
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label {
+  top: -0.65rem;
+  left: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0 0.4rem;
+  color: #111;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+}
+
+.field input:focus {
+  box-shadow: 6px 6px 0 var(--accent2);
+  transform: translate(-2px, -2px);
+}
+
+.field.invalid input {
+  border-color: var(--err);
+  box-shadow: 4px 4px 0 var(--err);
+}
+
+.err {
+  display: none;
+  color: var(--err);
+  font: 700 0.78rem var(--f);
+  margin: 0.4rem 0 0 0.2rem;
+}
+
+.field.invalid .err,
+.err.show {
+  display: block;
+}
+
+.eye {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.3rem;
+  display: grid;
+  place-items: center;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.eye:hover {
+  color: var(--ink);
+  transform: translateY(-50%) scale(1.15);
+}
+
+.eye svg {
+  width: 19px;
+  height: 19px;
+}
+
+.hint {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  color: #111;
+  background: var(--warn-bg);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--hard);
+  font: 700 0.75rem var(--f);
+  padding: 0.3rem 0.6rem;
+  margin: 0.5rem 0 0 0.2rem;
+}
+
+.hint.show {
+  display: flex;
+  animation: pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hint svg {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+}
+
+.strength {
+  display: none;
+  margin-top: 0.6rem;
+}
+
+.strength.show {
+  display: block;
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.strength .bars {
+  display: flex;
+  gap: 6px;
+}
+
+.strength i {
+  flex: 1;
+  height: 14px;
+  border: 2px solid var(--ink);
+  background: var(--field);
+  transition: background 0.25s;
+}
+
+.strength p {
+  font: 700 0.75rem var(--f);
+  margin-top: 0.4rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.strength[data-s="1"] p { color: var(--err); }
+.strength[data-s="4"] p { color: var(--ok); }
+.strength[data-s="1"] i:nth-child(1) { background: var(--err); }
+.strength[data-s="2"] i:nth-child(-n+2) { background: var(--accent); }
+.strength[data-s="3"] i:nth-child(-n+3) { background: var(--accent3); }
+.strength[data-s="4"] i { background: var(--ok); }
+
+.reqs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.req {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font: 600 0.75rem var(--f);
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.req svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.4;
+}
+
+.req.ok {
+  color: var(--ok);
+}
+
+.req.ok svg {
+  opacity: 1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-top: -0.25rem;
+}
+
+.row-links {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+}
+
+.remember input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: var(--bw) solid var(--ink);
+  background: var(--field);
+  box-shadow: 3px 3px 0 var(--hard);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.remember input:checked {
+  background: var(--accent);
+}
+
+.remember input:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 5px;
+  height: 10px;
+  border: solid #111;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.remember:hover {
+  color: var(--ink);
+}
+
+.remember:hover input {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--hard);
+}
+
+.remember.invalid input {
+  border-color: var(--err);
+  box-shadow: 3px 3px 0 var(--err);
+}
+
+.link,
+.linkbtn {
+  color: var(--ink);
+  font-weight: 700;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: background 0.15s;
+}
+
+.link:hover,
+.linkbtn:hover {
+  background: var(--accent);
+}
+
+.btn {
+  width: 100%;
+  padding: 1.05rem;
+  margin-top: 0.4rem;
+  font: 700 1rem var(--f);
+  color: #111;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--accent);
+  border: var(--bw) solid var(--ink);
+  box-shadow: 6px 6px 0 var(--hard);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--hard);
+  background: var(--accent2);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--hard);
+}
+
+.btn.loading {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.btn .spin {
+  display: none;
+  width: 18px;
+  height: 18px;
+  margin-left: 0.5rem;
+  vertical-align: -4px;
+  border: 3px solid rgba(17, 17, 17, 0.25);
+  border-top-color: #111;
+  border-radius: 50%;
+  animation: rot 0.7s linear infinite;
+}
+
+.btn.loading .spin {
+  display: inline-block;
+}
+
+@keyframes rot {
+  to { transform: rotate(360deg); }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  background: var(--accent3);
+  color: #111;
+  border: var(--bw) solid var(--ink);
+  font: 700 0.82rem var(--f);
+  padding: 0.4rem 0.75rem;
+  box-shadow: 4px 4px 0 var(--hard);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.back:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--hard);
+}
+
+.back svg {
+  width: 15px;
+  height: 15px;
+}
+
+.otp {
+  display: flex;
+  gap: 0.55rem;
+  justify-content: center;
+}
+
+.otp input {
+  width: 50px;
+  height: 58px;
+  text-align: center;
+  font: 400 1.3rem var(--fd);
+  color: var(--ink);
+  background: var(--field);
+  border: var(--bw) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--hard);
+  outline: none;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.otp input:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--accent2);
+}
+
+.otp input.filled {
+  background: var(--accent);
+}
+
+.otp.locked input {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.meta {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.meta.danger {
+  color: var(--err);
+  font-weight: 700;
+}
+
+.demo {
+  text-align: center;
+  font: 700 0.78rem var(--f);
+  color: var(--muted);
+}
+
+.demo code {
+  font-family: var(--fm);
+  background: var(--accent);
+  color: #111;
+  border: 2px solid var(--ink);
+  padding: 0.12rem 0.5rem;
+  box-shadow: 2px 2px 0 var(--hard);
+}
+
+.msg {
+  display: none;
+  padding: 0.75rem 1rem;
+  font: 700 0.85rem var(--f);
+  border: var(--bw) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--hard);
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.msg.show {
+  display: block;
+}
+
+.msg.error {
+  background: var(--err-bg);
+  color: var(--err);
+  border-color: var(--err);
+  box-shadow: 4px 4px 0 var(--err);
+}
+
+.msg.success {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok);
+  box-shadow: 4px 4px 0 var(--ok);
+}
+
+.shake {
+  animation: shake 0.4s steps(2) 2;
+}
+
+@keyframes shake {
+  25% { transform: translate(-6px, 2px); }
+  50% { transform: translate(6px, -2px); }
+  75% { transform: translate(-4px, -2px); }
+}
+
+@media (max-width: 560px) {
+  .reqs { grid-template-columns: 1fr; }
+  .otp { gap: 0.4rem; }
+  .otp input { width: 44px; height: 52px; font-size: 1.15rem; }
+}
