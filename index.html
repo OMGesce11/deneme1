@@ -1,514 +1,443 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Nova — sinematik, hızlı ve güvenli giriş deneyimi." />
+<meta name="description" content="Nova — cesur, hızlı ve eğlenceli giriş deneyimi." />
 <title>Nova — Hesabına Giriş Yap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <style>
-  @property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-
   :root {
-    --font-body: "Inter", system-ui, sans-serif;
-    --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-    --radius: 26px;
-    --radius-sm: 14px;
-    --accent-1: #8b5cf6;
-    --accent-2: #22d3ee;
-    --accent-3: #f472b6;
-    --gradient: linear-gradient(120deg, var(--accent-1), var(--accent-2));
-  }
-
-  html[data-theme="dark"] {
-    --bg: #05050f;
-    --card-bg: rgba(13, 13, 30, 0.55);
-    --card-border: rgba(255, 255, 255, 0.09);
-    --text: #eef2ff;
-    --text-dim: #8b93b8;
-    --text-faint: #5b638a;
-    --input-bg: rgba(255, 255, 255, 0.045);
-    --input-border: rgba(255, 255, 255, 0.1);
-    --hover-bg: rgba(255, 255, 255, 0.09);
-    --label-bg: #0c0c22;
-    --focus-ring: rgba(139, 92, 246, 0.28);
-    --error: #fb7185;
-    --error-bg: rgba(251, 113, 133, 0.1);
-    --error-border: rgba(251, 113, 133, 0.32);
-    --success: #34d399;
-    --success-bg: rgba(52, 211, 153, 0.1);
-    --success-border: rgba(52, 211, 153, 0.32);
-    --warning: #fbbf24;
-    --divider: rgba(255, 255, 255, 0.09);
-    --shadow: 0 40px 90px rgba(0, 0, 0, 0.65);
-    --orb-opacity: 0.9;
-    --grain-opacity: 0.05;
+    --font-body: "Space Grotesk", system-ui, sans-serif;
+    --font-display: "Archivo Black", "Space Grotesk", sans-serif;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+    --bw: 3px;
+    --radius: 0px;
+    --shadow-shift: 8px;
   }
 
   html[data-theme="light"] {
-    --bg: #f3f3fb;
-    --card-bg: rgba(255, 255, 255, 0.72);
-    --card-border: rgba(255, 255, 255, 1);
-    --text: #17153a;
-    --text-dim: #5b638a;
-    --text-faint: #8b93b8;
-    --input-bg: rgba(255, 255, 255, 0.7);
-    --input-border: rgba(23, 21, 58, 0.12);
-    --hover-bg: rgba(23, 21, 58, 0.05);
-    --label-bg: #f3f3fb;
-    --focus-ring: rgba(139, 92, 246, 0.2);
-    --error: #e11d48;
-    --error-bg: rgba(225, 29, 72, 0.07);
-    --error-border: rgba(225, 29, 72, 0.28);
-    --success: #059669;
-    --success-bg: rgba(5, 150, 105, 0.07);
-    --success-border: rgba(5, 150, 105, 0.28);
-    --warning: #d97706;
-    --divider: rgba(23, 21, 58, 0.1);
-    --shadow: 0 40px 90px rgba(99, 82, 210, 0.18);
-    --orb-opacity: 0.5;
-    --grain-opacity: 0.03;
+    --bg: #f5f0e6;
+    --dot: rgba(17, 17, 17, 0.1);
+    --ink: #111111;
+    --card: #ffffff;
+    --field: #ffffff;
+    --accent: #ffde59;
+    --accent-2: #ff90e8;
+    --accent-3: #7df9c6;
+    --muted: #5c5850;
+    --error: #ff4911;
+    --error-bg: #ffe1d6;
+    --success: #00a37a;
+    --success-bg: #d2f7ea;
+    --warning: #b96a00;
+    --warning-bg: #fff3c9;
+    --hard: #111111;
+    --marquee-bg: #111111;
+    --marquee-fg: #ffde59;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #101013;
+    --dot: rgba(255, 255, 255, 0.09);
+    --ink: #ffffff;
+    --card: #191922;
+    --field: #101016;
+    --accent: #ffde59;
+    --accent-2: #ff90e8;
+    --accent-3: #7df9c6;
+    --muted: #a5a3b0;
+    --error: #ff6b47;
+    --error-bg: #33150c;
+    --success: #2fe6ae;
+    --success-bg: #0c2f25;
+    --warning: #ffd23e;
+    --warning-bg: #332a08;
+    --hard: #ff90e8;
+    --marquee-bg: #ffde59;
+    --marquee-fg: #111111;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  ::selection { background: rgba(139, 92, 246, 0.5); color: #fff; }
+  ::selection { background: var(--accent); color: #111; }
 
   body {
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     font-family: var(--font-body);
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.6px, transparent 1.6px);
+    background-size: 26px 26px;
+    color: var(--ink);
     position: relative;
-    padding: 2rem 1.25rem;
-    transition: background 0.6s ease, color 0.3s ease;
+    padding: 5.5rem 1.25rem 2rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
   }
 
-  #orb {
+  .marquee {
     position: fixed;
-    inset: 0;
-    z-index: 0;
-    opacity: var(--orb-opacity);
-    transition: opacity 0.6s ease;
-    pointer-events: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: var(--marquee-bg);
+    color: var(--marquee-fg);
+    border-bottom: var(--bw) solid var(--ink);
+    overflow: hidden;
+    white-space: nowrap;
   }
-
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
   }
-
-  .vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(ellipse 90% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.4));
+  .marquee-track span {
+    display: inline-block;
+    padding: 0.55rem 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
-  html[data-theme="light"] .vignette {
-    background: radial-gradient(ellipse 90% 70% at 50% 45%, transparent 60%, rgba(99, 82, 210, 0.08));
-  }
-
-  #cursorGlow {
-    position: fixed;
-    z-index: 2;
-    width: 520px; height: 520px;
-    margin: -260px 0 0 -260px;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.13), rgba(34, 211, 238, 0.05) 45%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-  }
-  #cursorDot {
-    position: fixed;
-    z-index: 80;
-    width: 7px; height: 7px;
-    margin: -3.5px 0 0 -3.5px;
-    border-radius: 50%;
-    background: #a78bfa;
-    box-shadow: 0 0 12px #8b5cf6, 0 0 30px rgba(139, 92, 246, 0.6);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
 
   .theme-toggle {
     position: fixed;
-    top: 1.15rem;
+    top: 3.4rem;
     right: 1.15rem;
-    z-index: 70;
-    width: 46px; height: 46px;
+    z-index: 60;
+    width: 52px; height: 52px;
     display: grid;
     place-items: center;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 50%;
-    color: var(--text);
+    background: var(--accent-2);
+    color: #111;
+    border: var(--bw) solid var(--ink);
+    border-radius: 0;
+    box-shadow: 5px 5px 0 var(--hard);
     cursor: pointer;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), background 0.25s;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .theme-toggle:hover { transform: rotate(35deg) scale(1.1); background: var(--hover-bg); }
-  .theme-toggle svg { width: 21px; height: 21px; }
+  .theme-toggle:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--hard); }
+  .theme-toggle:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--hard); }
+  .theme-toggle svg { width: 23px; height: 23px; }
   html[data-theme="dark"] .icon-sun { display: none; }
   html[data-theme="light"] .icon-moon { display: none; }
 
-  .toast-wrap {
-    position: fixed;
-    top: 1.15rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 90;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    pointer-events: none;
-    width: min(92vw, 430px);
-  }
-  .toast {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.78rem 1.2rem;
-    font-size: 0.87rem;
-    font-weight: 500;
-    border-radius: 14px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
-    animation: toastIn 0.5s cubic-bezier(.22,1.4,.36,1);
-  }
-  .toast.leaving { animation: toastOut 0.35s ease forwards; }
-  @keyframes toastIn { from { opacity: 0; transform: translateY(-20px) scale(0.93); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  @keyframes toastOut { to { opacity: 0; transform: translateY(-14px) scale(0.96); } }
-  .toast.success { background: rgba(5, 48, 36, 0.9); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
-  .toast.error { background: rgba(62, 9, 22, 0.9); border: 1px solid rgba(251, 113, 133, 0.45); color: #fecdd3; }
-  .toast.info { background: rgba(23, 15, 54, 0.92); border: 1px solid rgba(167, 139, 250, 0.45); color: #ddd6fe; }
-  .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .stage { position: relative; z-index: 2; width: 100%; max-width: 470px; }
 
-  .stage { position: relative; z-index: 3; width: 100%; max-width: 460px; perspective: 1500px; }
+  .sticker {
+    position: absolute;
+    z-index: 3;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    color: #111;
+    background: var(--accent);
+    border: var(--bw) solid var(--ink);
+    box-shadow: 4px 4px 0 var(--hard);
+    padding: 0.55rem 0.85rem;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .sticker.one { top: -22px; left: -34px; background: var(--accent-2); transform: rotate(-8deg); }
+  .sticker.two { bottom: -20px; right: -30px; background: var(--accent-3); transform: rotate(6deg); }
+  .stage:hover .sticker.one { transform: rotate(4deg) scale(1.08); }
+  .stage:hover .sticker.two { transform: rotate(-5deg) scale(1.08); }
+
+  .asterisk {
+    position: absolute;
+    z-index: 1;
+    font-family: var(--font-display);
+    color: var(--accent-2);
+    text-shadow: 4px 4px 0 var(--hard);
+    pointer-events: none;
+    animation: spinSlow 14s linear infinite;
+    user-select: none;
+  }
+  .asterisk.a1 { top: -70px; right: -56px; font-size: 3.4rem; }
+  .asterisk.a2 { bottom: -64px; left: -52px; font-size: 2.8rem; animation-direction: reverse; color: var(--accent); }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
 
   .card {
     position: relative;
-    padding: 2.7rem 2.5rem 2rem;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius);
-    backdrop-filter: blur(30px) saturate(140%);
-    -webkit-backdrop-filter: blur(30px) saturate(140%);
-    box-shadow: var(--shadow);
-    transform-style: preserve-3d;
-    transition: background 0.4s ease;
-    will-change: transform;
-    animation: cardIn 1s cubic-bezier(.22,1,.36,1) both;
+    z-index: 2;
+    background: var(--card);
+    border: var(--bw) solid var(--ink);
+    border-radius: 0;
+    box-shadow: var(--shadow-shift) var(--shadow-shift) 0 var(--hard);
+    padding: 2.4rem 2.2rem 2rem;
+    animation: cardIn 0.5s cubic-bezier(.22,1,.36,1) both;
   }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(40px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
 
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1.5px;
-    background:
-      linear-gradient(var(--card-border), var(--card-border)),
-      conic-gradient(from var(--beam), transparent 0deg 55deg, rgba(167, 139, 250, 0.95) 105deg, rgba(34, 211, 238, 0.95) 150deg, transparent 200deg 360deg);
-    background: conic-gradient(from var(--beam), transparent 0deg 55deg, rgba(167, 139, 250, 0.95) 105deg, rgba(34, 211, 238, 0.95) 150deg, transparent 200deg 360deg), linear-gradient(var(--card-border), var(--card-border));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    animation: beamSpin 5.5s linear infinite;
-  }
-  @keyframes beamSpin { to { --beam: 360deg; } }
-
-  .card-inner {
-    position: relative;
-    z-index: 1;
+  .brand-row {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
   }
-
-  .logo-wrap { display: flex; justify-content: center; margin-bottom: 1.4rem; }
   .logo {
-    width: 62px; height: 62px;
-    border-radius: 18px;
+    width: 54px; height: 54px;
+    flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: var(--gradient);
-    background-size: 200% 200%;
-    box-shadow: 0 12px 34px rgba(139, 92, 246, 0.5), inset 0 1px 0 rgba(255,255,255,0.35);
-    animation: float 5s ease-in-out infinite, hueShift 12s linear infinite;
-    position: relative;
+    background: var(--accent);
+    border: var(--bw) solid var(--ink);
+    box-shadow: 4px 4px 0 var(--hard);
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
   }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  @keyframes hueShift { to { filter: hue-rotate(360deg); } }
-  .logo svg { width: 32px; height: 32px; }
+  .logo:hover { transform: rotate(-6deg) scale(1.06); }
+  .logo svg { width: 28px; height: 28px; }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .brand-name small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
 
   h1.form-title {
     font-family: var(--font-display);
-    font-size: 1.85rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    text-align: center;
-    line-height: 1.18;
+    font-size: 1.65rem;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
   }
-  .subtitle {
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.92rem;
-    margin: 0.55rem 0 1.6rem;
-    line-height: 1.55;
-  }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0.5rem 0 1.5rem; line-height: 1.55; }
 
   .tabs {
-    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: 999px;
-    padding: 4px;
+    gap: 0;
+    border: var(--bw) solid var(--ink);
     margin-bottom: 1.5rem;
+    background: var(--field);
   }
-  .tab-indicator {
-    position: absolute;
-    top: 4px; bottom: 4px;
-    width: calc(50% - 4px);
-    left: 4px;
-    background: var(--gradient);
-    border-radius: 999px;
-    box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45);
-    transition: transform 0.45s cubic-bezier(.22,1,.36,1);
-  }
-  .tabs[data-active="signup"] .tab-indicator { transform: translateX(100%); }
   .tab {
-    position: relative;
-    z-index: 1;
-    padding: 0.62rem;
+    padding: 0.7rem;
     font: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-dim);
-    background: none;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: transparent;
     border: none;
-    border-radius: 999px;
     cursor: pointer;
-    transition: color 0.3s ease;
+    transition: background 0.15s ease, color 0.15s ease;
   }
-  .tab.active { color: #fff; }
+  .tab + .tab { border-left: var(--bw) solid var(--ink); }
+  .tab.active { background: var(--accent); }
+  .tab:not(.active):hover { background: var(--field); text-decoration: underline; text-underline-offset: 3px; }
 
-  .panel { display: none; flex-direction: column; gap: 0.95rem; }
-  .panel.active { display: flex; animation: panelIn 0.5s cubic-bezier(.22,1,.36,1); }
-  @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .panel { display: none; flex-direction: column; gap: 1.05rem; }
+  .panel.active { display: flex; animation: panelIn 0.35s cubic-bezier(.22,1,.36,1); }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
   .field { position: relative; }
   .field input {
     width: 100%;
-    padding: 1.02rem 1rem 0.92rem 3.05rem;
+    padding: 0.95rem 1rem 0.85rem 3rem;
     font: inherit;
     font-size: 0.95rem;
-    color: var(--text);
-    background: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: var(--radius-sm);
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--field);
+    border: var(--bw) solid var(--ink);
+    border-radius: 0;
     outline: none;
-    transition: border-color 0.25s, box-shadow 0.3s, background 0.25s;
+    box-shadow: 4px 4px 0 var(--hard);
+    transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
   }
   .field input::placeholder { color: transparent; }
   .field label {
     position: absolute;
-    left: 3.05rem;
+    left: 1.1rem;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-faint);
-    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
     pointer-events: none;
-    transition: all 0.22s cubic-bezier(.4,0,.2,1);
+    transition: all 0.18s ease;
   }
+  .field label .l-icon { width: 17px; height: 17px; }
   .field input:focus ~ label,
   .field input:not(:placeholder-shown) ~ label {
-    top: 0;
-    left: 2.95rem;
+    top: -0.65rem;
+    left: 0.6rem;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     padding: 0 0.4rem;
-    color: #a78bfa;
-    background: var(--label-bg);
-    border-radius: 6px;
+    color: #111;
+    background: var(--accent);
+    border: 2px solid var(--ink);
   }
-  html[data-theme="light"] .field input:focus ~ label,
-  html[data-theme="light"] .field input:not(:placeholder-shown) ~ label { color: var(--accent-1); }
   .field input:focus {
-    border-color: var(--accent-1);
-    box-shadow: 0 0 0 4px var(--focus-ring), 0 0 24px rgba(139, 92, 246, 0.18);
-    background: var(--hover-bg);
+    background: var(--field);
+    box-shadow: 6px 6px 0 var(--accent-2);
+    transform: translate(-2px, -2px);
   }
 
   .field .icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 20px; height: 20px;
-    color: var(--text-faint);
-    pointer-events: none;
-    transition: color 0.25s;
+    display: none;
   }
-  .field input:focus ~ .icon { color: #a78bfa; }
-  html[data-theme="light"] .field input:focus ~ .icon { color: var(--accent-1); }
 
-  .field.invalid input { border-color: var(--error); }
-  .field.invalid .icon { color: var(--error); }
-  .error-text { display: none; color: var(--error); font-size: 0.78rem; font-weight: 500; margin: 0.35rem 0 0 0.3rem; }
+  .field.invalid input { border-color: var(--error); box-shadow: 4px 4px 0 var(--error); }
+  .error-text {
+    display: none;
+    color: var(--error);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin: 0.4rem 0 0 0.2rem;
+  }
   .field.invalid .error-text { display: block; }
 
   .toggle-pass {
     position: absolute;
-    right: 0.85rem;
+    right: 0.75rem;
     top: 50%;
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: var(--text-faint);
+    color: var(--muted);
     cursor: pointer;
-    padding: 0.32rem;
-    border-radius: 8px;
+    padding: 0.3rem;
     display: grid;
     place-items: center;
-    transition: color 0.2s, background 0.2s;
+    transition: color 0.2s, transform 0.2s;
   }
-  .toggle-pass:hover { color: var(--text); background: var(--hover-bg); }
+  .toggle-pass:hover { color: var(--ink); transform: translateY(-50%) scale(1.15); }
   .toggle-pass svg { width: 19px; height: 19px; }
 
   .caps-hint {
     display: none;
     align-items: center;
     gap: 0.4rem;
-    color: var(--warning);
-    font-size: 0.78rem;
-    font-weight: 500;
-    margin: 0.4rem 0 0 0.3rem;
+    width: fit-content;
+    color: #111;
+    background: var(--warning-bg);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--hard);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin: 0.5rem 0 0 0.2rem;
+    padding: 0.3rem 0.6rem;
   }
-  .caps-hint.show { display: flex; }
+  .caps-hint.show { display: flex; animation: popIn 0.25s cubic-bezier(.34,1.56,.64,1); }
   .caps-hint svg { width: 14px; height: 14px; flex-shrink: 0; }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-  .strength { display: none; margin-top: 0.55rem; }
-  .strength.show { display: block; animation: msgIn 0.3s ease; }
-  .strength-bars { display: flex; gap: 5px; }
-  .strength-bars i { flex: 1; height: 4px; border-radius: 3px; background: var(--divider); transition: background 0.35s ease; }
-  .strength-label { font-size: 0.75rem; font-weight: 600; margin-top: 0.35rem; color: var(--text-faint); }
+  .strength { display: none; margin-top: 0.6rem; }
+  .strength.show { display: block; animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1); }
+  .strength-bars { display: flex; gap: 6px; }
+  .strength-bars i {
+    flex: 1;
+    height: 14px;
+    border: 2px solid var(--ink);
+    background: var(--field);
+    transition: background 0.25s ease;
+  }
+  .strength[data-score="1"] .strength-bars i:nth-child(-n+1) { background: var(--error); }
+  .strength[data-score="2"] .strength-bars i:nth-child(-n+2) { background: var(--accent); }
+  .strength[data-score="3"] .strength-bars i:nth-child(-n+3) { background: var(--accent-3); }
+  .strength[data-score="4"] .strength-bars i { background: var(--success); }
+  .strength-label { font-size: 0.75rem; font-weight: 700; margin-top: 0.4rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
   .strength[data-score="1"] .strength-label { color: var(--error); }
-  .strength[data-score="2"] .strength-label { color: var(--warning); }
-  .strength[data-score="3"] .strength-label { color: #facc15; }
   .strength[data-score="4"] .strength-label { color: var(--success); }
 
-  .reqs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.8rem; margin-top: 0.5rem; }
-  .req { display: flex; align-items: center; gap: 0.35rem; font-size: 0.74rem; color: var(--text-faint); transition: color 0.25s; }
-  .req svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.5; transition: opacity 0.25s; }
+  .reqs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; margin-top: 0.5rem; }
+  .req { display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); transition: color 0.2s; }
+  .req svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.4; transition: opacity 0.2s; }
   .req.ok { color: var(--success); }
   .req.ok svg { opacity: 1; }
 
   .row { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; margin-top: -0.25rem; }
-  .remember { display: flex; align-items: center; gap: 0.5rem; color: var(--text-dim); cursor: pointer; user-select: none; }
+  .remember { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); cursor: pointer; user-select: none; font-weight: 600; }
   .remember input {
     appearance: none;
-    width: 17px; height: 17px;
-    border: 1.5px solid var(--text-faint);
-    border-radius: 5px;
+    width: 20px; height: 20px;
+    border: var(--bw) solid var(--ink);
+    background: var(--field);
     cursor: pointer;
     position: relative;
-    transition: background 0.2s, border-color 0.2s;
+    box-shadow: 3px 3px 0 var(--hard);
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
     flex-shrink: 0;
   }
-  .remember input:checked { background: var(--gradient); border-color: transparent; }
+  .remember input:checked { background: var(--accent); }
   .remember input:checked::after {
     content: "";
     position: absolute;
-    left: 4.5px; top: 1.5px;
-    width: 4px; height: 8px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
+    left: 4px; top: 0px;
+    width: 5px; height: 10px;
+    border: solid #111;
+    border-width: 0 3px 3px 0;
     transform: rotate(45deg);
   }
-  .remember:hover { color: var(--text); }
-  .remember.invalid input { border-color: var(--error); }
+  .remember:hover { color: var(--ink); }
+  .remember:hover input { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--hard); }
+  .remember.invalid input { border-color: var(--error); box-shadow: 3px 3px 0 var(--error); }
 
   a.link, button.link-btn {
-    color: #a5b4fc;
-    text-decoration: none;
-    font-weight: 500;
+    color: var(--ink);
+    font-weight: 700;
     background: none;
     border: none;
     padding: 0;
     font: inherit;
-    font-weight: 500;
+    font-size: 0.85rem;
     cursor: pointer;
-    transition: color 0.2s;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: background 0.15s, color 0.15s;
   }
-  html[data-theme="light"] a.link, html[data-theme="light"] button.link-btn { color: var(--accent-1); }
-  a.link:hover, button.link-btn:hover { color: #c7d2fe; text-decoration: underline; }
-  html[data-theme="light"] a.link:hover, html[data-theme="light"] button.link-btn:hover { color: var(--accent-2); }
+  a.link:hover, button.link-btn:hover { background: var(--accent); }
 
   .btn {
     position: relative;
     width: 100%;
     padding: 1.05rem;
     font: inherit;
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: #fff;
-    background: var(--gradient);
-    background-size: 160% 160%;
-    border: none;
-    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+    background: var(--accent);
+    border: var(--bw) solid var(--ink);
+    border-radius: 0;
     cursor: pointer;
-    overflow: hidden;
-    transition: transform 0.15s ease, box-shadow 0.3s, filter 0.25s;
-    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.42);
-    margin-top: 0.3rem;
-    will-change: transform;
+    box-shadow: 6px 6px 0 var(--hard);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
-  .btn:hover { box-shadow: 0 16px 42px rgba(139, 92, 246, 0.6); }
-  .btn:active { filter: brightness(0.94); }
-  .btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-  .btn .shine {
-    position: absolute;
-    top: 0; left: -80%;
-    width: 55%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.4), transparent);
-    transform: skewX(-20deg);
-    animation: shine 3.6s ease-in-out infinite;
-  }
-  @keyframes shine { 0%, 60% { left: -80%; } 100% { left: 135%; } }
-  .btn .ripple {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.45);
-    transform: scale(0);
-    animation: ripple 0.65s ease-out forwards;
-    pointer-events: none;
-  }
-  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
-  .btn.loading { pointer-events: none; filter: saturate(0.55); }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--hard); background: var(--accent-2); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--hard); }
+  .btn:focus-visible { outline: 3px dashed var(--accent-2); outline-offset: 3px; }
+  .btn.loading { pointer-events: none; opacity: 0.75; }
   .spinner {
     display: none;
     width: 18px; height: 18px;
-    border: 2.5px solid rgba(255,255,255,0.35);
-    border-top-color: #fff;
+    border: 3px solid rgba(17,17,17,0.25);
+    border-top-color: #111;
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
     vertical-align: -4px;
@@ -521,18 +450,20 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: none;
-    border: none;
+    background: var(--accent-3);
+    color: #111;
+    border: var(--bw) solid var(--ink);
     font: inherit;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-dim);
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
-    padding: 0;
-    transition: color 0.2s, transform 0.2s;
+    padding: 0.4rem 0.75rem;
+    box-shadow: 4px 4px 0 var(--hard);
+    transition: transform 0.15s, box-shadow 0.15s;
     align-self: flex-start;
   }
-  .back-link:hover { color: var(--text); transform: translateX(-3px); }
+  .back-link:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--hard); }
+  .back-link:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--hard); }
   .back-link svg { width: 15px; height: 15px; }
 
   .otp-row { display: flex; gap: 0.55rem; justify-content: center; }
@@ -540,118 +471,179 @@
     width: 50px; height: 58px;
     text-align: center;
     font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--text);
-    background: var(--input-bg);
-    border: 1.5px solid var(--input-border);
-    border-radius: var(--radius-sm);
+    font-size: 1.3rem;
+    color: var(--ink);
+    background: var(--field);
+    border: var(--bw) solid var(--ink);
+    border-radius: 0;
     outline: none;
-    caret-color: var(--accent-2);
-    transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s;
+    box-shadow: 4px 4px 0 var(--hard);
+    transition: box-shadow 0.15s, transform 0.15s;
   }
-  .otp-row input:focus { border-color: var(--accent-1); box-shadow: 0 0 0 4px var(--focus-ring); transform: translateY(-3px); }
-  .otp-row input.filled { border-color: rgba(167, 139, 250, 0.65); }
-  .otp-meta { text-align: center; font-size: 0.84rem; color: var(--text-dim); }
-  .otp-demo { text-align: center; font-size: 0.76rem; color: var(--text-faint); }
+  .otp-row input:focus { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--accent-2); }
+  .otp-row input.filled { background: var(--accent); }
+  .otp-meta { text-align: center; font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+  .otp-demo { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
   .otp-demo code {
-    font-family: ui-monospace, monospace;
-    background: var(--input-bg);
-    border: 1px solid var(--input-border);
-    padding: 0.1rem 0.45rem;
-    border-radius: 6px;
-    color: #a78bfa;
+    font-family: var(--font-mono);
+    background: var(--accent);
+    color: #111;
+    border: 2px solid var(--ink);
+    padding: 0.12rem 0.5rem;
+    box-shadow: 2px 2px 0 var(--hard);
   }
-  html[data-theme="light"] .otp-demo code { color: var(--accent-1); }
 
-  .success-view { display: none; flex-direction: column; align-items: center; text-align: center; padding: 1.2rem 0 0.8rem; }
-  .success-view.active { display: flex; animation: panelIn 0.5s cubic-bezier(.22,1,.36,1); }
-  .success-ring { width: 96px; height: 96px; margin-bottom: 1.3rem; }
-  .success-ring circle {
-    fill: none;
-    stroke: url(#succGrad);
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    stroke-dasharray: 302;
-    stroke-dashoffset: 302;
-    transform: rotate(-90deg);
-    transform-origin: center;
+  .success-view { display: none; flex-direction: column; align-items: center; text-align: center; padding: 1.4rem 0 1rem; }
+  .success-view.active { display: flex; animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1); }
+  .success-box {
+    width: 96px; height: 96px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-3);
+    border: var(--bw) solid var(--ink);
+    box-shadow: 6px 6px 0 var(--hard);
+    margin-bottom: 1.3rem;
+    animation: stamp 0.5s cubic-bezier(.34,1.56,.64,1) both;
   }
-  .success-ring path {
+  @keyframes stamp {
+    0% { transform: scale(2.2) rotate(14deg); opacity: 0; }
+    60% { transform: scale(0.92) rotate(-4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .success-box svg { width: 48px; height: 48px; }
+  .success-box path {
     fill: none;
-    stroke: var(--success);
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke: #111;
+    stroke-width: 7;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
     stroke-dasharray: 60;
     stroke-dashoffset: 60;
   }
-  .success-view.play circle { animation: draw 0.9s 0.15s cubic-bezier(.65,0,.35,1) forwards; }
-  .success-view.play path { animation: draw 0.45s 0.85s cubic-bezier(.65,0,.35,1) forwards; }
+  .success-view.play .success-box path { animation: draw 0.4s 0.35s ease forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  .success-view h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
-  .success-view p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; max-width: 34ch; }
+  .success-view h2 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .success-view p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; max-width: 34ch; font-weight: 500; }
 
-  .divider { display: flex; align-items: center; gap: 0.9rem; color: var(--text-faint); font-size: 0.8rem; margin: 1.35rem 0 1rem; }
-  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--divider); }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 1.4rem 0 1rem;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: var(--bw);
+    background: var(--ink);
+  }
 
-  .socials { display: flex; gap: 0.7rem; }
+  .socials { display: flex; gap: 0.9rem; }
   .social {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.8rem;
+    padding: 0.85rem;
     font: inherit;
-    font-size: 0.87rem;
-    font-weight: 500;
-    color: var(--text);
-    background: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--card);
+    border: var(--bw) solid var(--ink);
+    border-radius: 0;
     cursor: pointer;
-    transition: background 0.2s, transform 0.18s, border-color 0.2s;
+    box-shadow: 5px 5px 0 var(--hard);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
   }
-  .social:hover { background: var(--hover-bg); border-color: var(--text-faint); transform: translateY(-2px); }
+  .social:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--hard); background: var(--field); }
+  .social:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--hard); }
   .social svg { width: 18px; height: 18px; }
-  .social.loading { pointer-events: none; opacity: 0.65; }
+  .social.loading { pointer-events: none; opacity: 0.7; }
 
-  .footer-note { text-align: center; color: var(--text-faint); font-size: 0.73rem; margin-top: 1.35rem; line-height: 1.6; }
-  .footer-note a { color: var(--text-dim); }
+  .footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 1.4rem;
+    line-height: 1.6;
+  }
+  .footer-note a { color: var(--ink); font-weight: 700; }
 
   .msg {
     display: none;
-    padding: 0.72rem 1rem;
-    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
     font-size: 0.85rem;
-    font-weight: 500;
-    animation: msgIn 0.35s cubic-bezier(.22,1,.36,1);
+    font-weight: 700;
+    border: var(--bw) solid var(--ink);
+    box-shadow: 4px 4px 0 var(--hard);
+    animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
   }
   .msg.show { display: block; }
-  .msg.error { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error); }
-  .msg.success { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); }
-  @keyframes msgIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-  .shake { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97); }
+  .msg.error { background: var(--error-bg); color: var(--error); border-color: var(--error); box-shadow: 4px 4px 0 var(--error); }
+  .msg.success { background: var(--success-bg); color: var(--success); border-color: var(--success); box-shadow: 4px 4px 0 var(--success); }
+  .shake { animation: shake 0.4s steps(2) 2; }
   @keyframes shake {
-    10%, 90% { transform: translateX(-2px); }
-    20%, 80% { transform: translateX(4px); }
-    30%, 50%, 70% { transform: translateX(-6px); }
-    40%, 60% { transform: translateX(6px); }
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-6px, 2px); }
+    50% { transform: translate(6px, -2px); }
+    75% { transform: translate(-4px, -2px); }
+    100% { transform: translate(0, 0); }
   }
 
-  #confetti { position: fixed; inset: 0; z-index: 85; pointer-events: none; }
+  .toast-wrap {
+    position: fixed;
+    bottom: 1.3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    pointer-events: none;
+    width: min(92vw, 430px);
+  }
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.87rem;
+    font-weight: 700;
+    background: var(--card);
+    border: var(--bw) solid var(--ink);
+    box-shadow: 6px 6px 0 var(--hard);
+    animation: toastIn 0.4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .toast.leaving { animation: toastOut 0.3s ease forwards; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(24px) rotate(2deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+  @keyframes toastOut { to { opacity: 0; transform: translateY(18px); } }
+  .toast.success { background: var(--accent-3); color: #111; }
+  .toast.error { background: var(--error); color: #fff; }
+  .toast.info { background: var(--accent); color: #111; }
+  .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
 
-  @media (max-width: 520px) {
-    body { padding: 1rem; }
-    .card { padding: 2.2rem 1.5rem 1.7rem; }
+  @media (max-width: 560px) {
+    body { padding: 5rem 1rem 1.5rem; }
+    .card { padding: 1.9rem 1.4rem 1.6rem; }
+    .sticker.one { left: -10px; }
+    .sticker.two { right: -8px; }
+    .asterisk.a1 { right: -20px; }
+    .asterisk.a2 { left: -16px; }
     .reqs { grid-template-columns: 1fr; }
     .otp-row { gap: 0.4rem; }
-    .otp-row input { width: 44px; height: 52px; font-size: 1.2rem; }
-    #cursorGlow, #cursorDot { display: none; }
+    .otp-row input { width: 44px; height: 52px; font-size: 1.15rem; }
   }
 
-  button:focus-visible, a:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+  button:focus-visible, a:focus-visible { outline: 3px dashed var(--accent-2); outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -664,218 +656,223 @@
 </head>
 <body>
 
-<canvas id="orb" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
-<div id="cursorGlow" aria-hidden="true"></div>
-<div id="cursorDot" aria-hidden="true"></div>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>★ Nova'ya katıl ★ 100% ücretsiz ★ 30 saniyede kayıt ★ Kredi kartı gerekmez ★ 12.000+ kullanıcı ★ Verilerin sende kalır ★</span>
+    <span>★ Nova'ya katıl ★ 100% ücretsiz ★ 30 saniyede kayıt ★ Kredi kartı gerekmez ★ 12.000+ kullanıcı ★ Verilerin sende kalır ★</span>
+  </div>
+</div>
 
 <button class="theme-toggle" id="themeToggle" aria-label="Açık / koyu tema arasında geçiş yap">
-  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="square"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="square"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
 </button>
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
 <main class="stage">
-  <div class="card" id="card">
-    <div class="card-inner">
+  <span class="asterisk a1" aria-hidden="true">✱</span>
+  <span class="asterisk a2" aria-hidden="true">✱</span>
+  <span class="sticker one" aria-hidden="true">YENİ ✦</span>
+  <span class="sticker two" aria-hidden="true">ÜCRETSİZ</span>
 
-      <div class="logo-wrap">
-        <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-          </svg>
-        </div>
+  <div class="card">
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="brand-name">Nova<small>Hesap Merkezi</small></div>
+    </div>
+
+    <h1 class="form-title" id="cardTitle">Tekrar Hoş Geldin</h1>
+    <p class="subtitle" id="cardSubtitle">Devam etmek için hesabına giriş yap</p>
+
+    <div class="tabs" id="tabs" data-active="login" role="tablist" aria-label="Giriş veya kayıt seçimi">
+      <button type="button" class="tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin">Giriş Yap</button>
+      <button type="button" class="tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="panelSignup">Kayıt Ol</button>
+    </div>
+
+    <div class="msg" id="msg" role="alert"></div>
+
+    <form class="panel active" id="panelLogin" novalidate>
+      <div class="field" id="loginEmailField">
+        <input type="email" id="loginEmail" placeholder=" " autocomplete="email" />
+        <label for="loginEmail">
+          <svg class="l-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="M2 7l10 6 10-6"/></svg>
+          E-posta adresi
+        </label>
+        <p class="error-text">Geçerli bir e-posta adresi gir</p>
       </div>
 
-      <h1 class="form-title" id="cardTitle">Tekrar Hoş Geldin</h1>
-      <p class="subtitle" id="cardSubtitle">Devam etmek için hesabına giriş yap</p>
-
-      <div class="tabs" id="tabs" data-active="login" role="tablist" aria-label="Giriş veya kayıt seçimi">
-        <div class="tab-indicator" aria-hidden="true"></div>
-        <button type="button" class="tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin">Giriş Yap</button>
-        <button type="button" class="tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="panelSignup">Kayıt Ol</button>
-      </div>
-
-      <div class="msg" id="msg" role="alert"></div>
-
-      <form class="panel active" id="panelLogin" novalidate>
-        <div class="field" id="loginEmailField">
-          <input type="email" id="loginEmail" placeholder=" " autocomplete="email" />
-          <label for="loginEmail">E-posta adresi</label>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg>
-          <p class="error-text">Geçerli bir e-posta adresi gir</p>
-        </div>
-
-        <div class="field" id="loginPassField">
-          <input type="password" id="loginPass" placeholder=" " autocomplete="current-password" />
-          <label for="loginPass">Şifre</label>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <button type="button" class="toggle-pass" data-target="loginPass" aria-label="Şifreyi göster veya gizle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-          <p class="error-text">Şifre en az 6 karakter olmalı</p>
-          <p class="caps-hint" id="capsHint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 7h-4v6h-6v-6H5l7-7z"/><path d="M6 21h12"/></svg>
-            Caps Lock açık görünüyor
-          </p>
-        </div>
-
-        <div class="row">
-          <label class="remember"><input type="checkbox" id="remember" /> Beni hatırla</label>
-          <button type="button" class="link-btn" id="forgotLink">Şifremi unuttum</button>
-        </div>
-
-        <button type="submit" class="btn magnetic" data-label="Giriş Yap">
-          <span class="shine" aria-hidden="true"></span>
-          <span class="btn-text">Giriş Yap</span><span class="spinner"></span>
+      <div class="field" id="loginPassField">
+        <input type="password" id="loginPass" placeholder=" " autocomplete="current-password" />
+        <label for="loginPass">
+          <svg class="l-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="3" y="11" width="18" height="10" rx="0"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Şifre
+        </label>
+        <button type="button" class="toggle-pass" data-target="loginPass" aria-label="Şifreyi göster veya gizle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
-      </form>
+        <p class="error-text">Şifre en az 6 karakter olmalı</p>
+        <p class="caps-hint" id="capsHint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M12 3l7 7h-4v6h-6v-6H5l7-7z"/><path d="M6 21h12"/></svg>
+          Caps Lock açık
+        </p>
+      </div>
 
-      <form class="panel" id="panelSignup" novalidate hidden>
-        <div class="field" id="nameField">
-          <input type="text" id="regName" placeholder=" " autocomplete="name" />
-          <label for="regName">Ad Soyad</label>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <p class="error-text">Adını yaz (en az 2 karakter)</p>
-        </div>
+      <div class="row">
+        <label class="remember"><input type="checkbox" id="remember" /> Beni hatırla</label>
+        <button type="button" class="link-btn" id="forgotLink">Şifremi unuttum</button>
+      </div>
 
-        <div class="field" id="regEmailField">
-          <input type="email" id="regEmail" placeholder=" " autocomplete="email" />
-          <label for="regEmail">E-posta adresi</label>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg>
-          <p class="error-text">Geçerli bir e-posta adresi gir</p>
-        </div>
+      <button type="submit" class="btn" data-label="Giriş Yap">
+        <span class="btn-text">Giriş Yap</span><span class="spinner"></span>
+      </button>
+    </form>
 
-        <div class="field" id="regPassField">
-          <input type="password" id="regPass" placeholder=" " autocomplete="new-password" />
-          <label for="regPass">Şifre oluştur</label>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <button type="button" class="toggle-pass" data-target="regPass" aria-label="Şifreyi göster veya gizle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-          <p class="error-text">Şifren tüm koşulları karşılamalı</p>
+    <form class="panel" id="panelSignup" novalidate hidden>
+      <div class="field" id="nameField">
+        <input type="text" id="regName" placeholder=" " autocomplete="name" />
+        <label for="regName">
+          <svg class="l-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Ad Soyad
+        </label>
+        <p class="error-text">Adını yaz (en az 2 karakter)</p>
+      </div>
 
-          <div class="strength" id="strength" data-score="0">
-            <div class="strength-bars"><i></i><i></i><i></i><i></i></div>
-            <p class="strength-label" id="strengthLabel">Şifre gücü</p>
-            <div class="reqs" aria-label="Şifre koşulları">
-              <span class="req" data-req="len"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>En az 8 karakter</span>
-              <span class="req" data-req="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Büyük + küçük harf</span>
-              <span class="req" data-req="digit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rakam içerir</span>
-              <span class="req" data-req="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sembol içerir</span>
-            </div>
+      <div class="field" id="regEmailField">
+        <input type="email" id="regEmail" placeholder=" " autocomplete="email" />
+        <label for="regEmail">
+          <svg class="l-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="M2 7l10 6 10-6"/></svg>
+          E-posta adresi
+        </label>
+        <p class="error-text">Geçerli bir e-posta adresi gir</p>
+      </div>
+
+      <div class="field" id="regPassField">
+        <input type="password" id="regPass" placeholder=" " autocomplete="new-password" />
+        <label for="regPass">
+          <svg class="l-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="3" y="11" width="18" height="10" rx="0"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Şifre oluştur
+        </label>
+        <button type="button" class="toggle-pass" data-target="regPass" aria-label="Şifreyi göster veya gizle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <p class="error-text">Şifren tüm koşulları karşılamalı</p>
+
+        <div class="strength" id="strength" data-score="0">
+          <div class="strength-bars"><i></i><i></i><i></i><i></i></div>
+          <p class="strength-label" id="strengthLabel">Şifre gücü</p>
+          <div class="reqs" aria-label="Şifre koşulları">
+            <span class="req" data-req="len"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><path d="M20 6L9 17l-5-5"/></svg>En az 8 karakter</span>
+            <span class="req" data-req="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><path d="M20 6L9 17l-5-5"/></svg>Büyük + küçük harf</span>
+            <span class="req" data-req="digit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><path d="M20 6L9 17l-5-5"/></svg>Rakam içerir</span>
+            <span class="req" data-req="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><path d="M20 6L9 17l-5-5"/></svg>Sembol içerir</span>
           </div>
         </div>
+      </div>
 
-        <div class="field" id="regPass2Field">
-          <input type="password" id="regPass2" placeholder=" " autocomplete="new-password" />
-          <label for="regPass2">Şifreyi onayla</label>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <button type="button" class="toggle-pass" data-target="regPass2" aria-label="Şifreyi göster veya gizle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-          <p class="error-text">Şifreler eşleşmiyor</p>
-        </div>
-
-        <label class="remember" id="termsRow">
-          <input type="checkbox" id="terms" />
-          <span><a href="#" class="link">Kullanım koşulları</a>'nı ve <a href="#" class="link">gizlilik politikası</a>'nı okudum, kabul ediyorum</span>
+      <div class="field" id="regPass2Field">
+        <input type="password" id="regPass2" placeholder=" " autocomplete="new-password" />
+        <label for="regPass2">
+          <svg class="l-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="3" y="11" width="18" height="10" rx="0"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Şifreyi onayla
         </label>
-        <p class="error-text" id="termsError" style="display:none;margin-top:-0.5rem">Devam etmek için koşulları kabul etmelisin</p>
-
-        <button type="submit" class="btn magnetic" data-label="Hesap Oluştur">
-          <span class="shine" aria-hidden="true"></span>
-          <span class="btn-text">Hesap Oluştur</span><span class="spinner"></span>
+        <button type="button" class="toggle-pass" data-target="regPass2" aria-label="Şifreyi göster veya gizle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
-      </form>
-
-      <form class="panel" id="panelForgot" novalidate hidden>
-        <button type="button" class="back-link" id="backToLogin">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          Girişe dön
-        </button>
-        <p class="subtitle" style="text-align:left;margin:0.2rem 0 0.2rem">E-postanı gir, şifre sıfırlama bağlantısını sana gönderelim.</p>
-
-        <div class="field" id="forgotEmailField">
-          <input type="email" id="forgotEmail" placeholder=" " autocomplete="email" />
-          <label for="forgotEmail">E-posta adresi</label>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg>
-          <p class="error-text">Geçerli bir e-posta adresi gir</p>
-        </div>
-
-        <button type="submit" class="btn magnetic" data-label="Sıfırlama Bağlantısı Gönder">
-          <span class="shine" aria-hidden="true"></span>
-          <span class="btn-text">Sıfırlama Bağlantısı Gönder</span><span class="spinner"></span>
-        </button>
-      </form>
-
-      <form class="panel" id="panelOtp" novalidate hidden>
-        <button type="button" class="back-link" id="backToSignup">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          Kayda dön
-        </button>
-
-        <div class="otp-row" id="otpRow">
-          <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Doğrulama kodu 1. hane" />
-          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 2. hane" />
-          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 3. hane" />
-          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 4. hane" />
-          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 5. hane" />
-          <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 6. hane" />
-        </div>
-
-        <p class="otp-meta" id="otpMeta">6 haneli kodu e-postana gönderdik.</p>
-        <p class="otp-demo">Bu bir demo — doğrulama kodu: <code>123456</code></p>
-
-        <button type="submit" class="btn magnetic" data-label="Doğrula">
-          <span class="shine" aria-hidden="true"></span>
-          <span class="btn-text">Doğrula</span><span class="spinner"></span>
-        </button>
-
-        <p class="otp-meta" style="margin-top:0.1rem">
-          <button type="button" class="link-btn" id="resendBtn" disabled>Kodu tekrar gönder (<span id="resendTimer">30</span>s)</button>
-        </p>
-      </form>
-
-      <div class="success-view" id="successView" aria-hidden="true">
-        <svg class="success-ring" viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="succGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#8b5cf6"/>
-              <stop offset="100%" stop-color="#22d3ee"/>
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="48"/>
-          <path d="M32 51l13 13 24-27"/>
-        </svg>
-        <h2 id="successTitle">Her şey hazır</h2>
-        <p id="successText">Hesabına hoş geldin. Yönlendiriliyorsun…</p>
+        <p class="error-text">Şifreler eşleşmiyor</p>
       </div>
 
-      <div id="socialBlock">
-        <div class="divider">veya şununla devam et</div>
-        <div class="socials">
-          <button type="button" class="social" data-provider="Google">
-            <svg viewBox="0 0 24 24">
-              <path fill="#EA4335" d="M12 5.04c1.7 0 3.22.59 4.42 1.74l3.29-3.29C17.73 1.63 15.09.5 12 .5 7.58.5 3.76 3.03 1.9 6.75l3.84 2.98C6.63 7.09 9.08 5.04 12 5.04z"/>
-              <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.53 5.53 0 0 1-2.4 3.62l3.72 2.89c2.18-2.01 3.72-4.98 3.72-8.7z"/>
-              <path fill="#FBBC05" d="M5.75 14.27A6.9 6.9 0 0 1 5.37 12c0-.79.14-1.55.37-2.27L1.9 6.75A11.5 11.5 0 0 0 .5 12c0 1.86.44 3.61 1.4 5.25l3.85-2.98z"/>
-              <path fill="#34A853" d="M12 23.5c3.09 0 5.69-1.02 7.58-2.77l-3.72-2.89c-1.03.7-2.35 1.11-3.86 1.11-2.92 0-5.37-2.05-6.26-4.68l-3.84 2.98C3.76 20.97 7.58 23.5 12 23.5z"/>
-            </svg>
-            Google
-          </button>
-          <button type="button" class="social" data-provider="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.77 1.05.77 2.13v3.16c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-            </svg>
-            GitHub
-          </button>
-        </div>
-        <p class="footer-note">Devam ederek <a href="#">Kullanım Koşulları</a>'nı ve <a href="#">Gizlilik Politikası</a>'nı kabul etmiş olursun.</p>
+      <label class="remember" id="termsRow">
+        <input type="checkbox" id="terms" />
+        <span><a href="#" class="link">Kullanım koşulları</a>'nı ve <a href="#" class="link">gizlilik politikası</a>'nı kabul ediyorum</span>
+      </label>
+      <p class="error-text" id="termsError" style="display:none;margin-top:-0.6rem">Devam etmek için koşulları kabul etmelisin</p>
+
+      <button type="submit" class="btn" data-label="Hesap Oluştur">
+        <span class="btn-text">Hesap Oluştur</span><span class="spinner"></span>
+      </button>
+    </form>
+
+    <form class="panel" id="panelForgot" novalidate hidden>
+      <button type="button" class="back-link" id="backToLogin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="square"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Girişe dön
+      </button>
+      <p class="subtitle" style="text-align:left;margin:0.3rem 0 0">E-postanı gir, şifre sıfırlama bağlantısını gönderelim.</p>
+
+      <div class="field" id="forgotEmailField">
+        <input type="email" id="forgotEmail" placeholder=" " autocomplete="email" />
+        <label for="forgotEmail">
+          <svg class="l-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="M2 7l10 6 10-6"/></svg>
+          E-posta adresi
+        </label>
+        <p class="error-text">Geçerli bir e-posta adresi gir</p>
       </div>
+
+      <button type="submit" class="btn" data-label="Bağlantı Gönder">
+        <span class="btn-text">Bağlantı Gönder</span><span class="spinner"></span>
+      </button>
+    </form>
+
+    <form class="panel" id="panelOtp" novalidate hidden>
+      <button type="button" class="back-link" id="backToSignup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="square"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Kayda dön
+      </button>
+
+      <div class="otp-row" id="otpRow">
+        <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Doğrulama kodu 1. hane" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 2. hane" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 3. hane" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 4. hane" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 5. hane" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Doğrulama kodu 6. hane" />
+      </div>
+
+      <p class="otp-meta" id="otpMeta">6 haneli kodu e-postana gönderdik.</p>
+      <p class="otp-demo">Demo kodu: <code>123456</code></p>
+
+      <button type="submit" class="btn" data-label="Doğrula">
+        <span class="btn-text">Doğrula</span><span class="spinner"></span>
+      </button>
+
+      <p class="otp-meta" style="margin-top:0.1rem">
+        <button type="button" class="link-btn" id="resendBtn" disabled>Kodu tekrar gönder (<span id="resendTimer">30</span>s)</button>
+      </p>
+    </form>
+
+    <div class="success-view" id="successView" aria-hidden="true">
+      <div class="success-box" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M10 26l10 10L38 12"/></svg>
+      </div>
+      <h2 id="successTitle">Her şey hazır</h2>
+      <p id="successText">Hesabına hoş geldin. Yönlendiriliyorsun…</p>
+    </div>
+
+    <div id="socialBlock">
+      <div class="divider">veya şununla devam et</div>
+      <div class="socials">
+        <button type="button" class="social" data-provider="Google">
+          <svg viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5.04c1.7 0 3.22.59 4.42 1.74l3.29-3.29C17.73 1.63 15.09.5 12 .5 7.58.5 3.76 3.03 1.9 6.75l3.84 2.98C6.63 7.09 9.08 5.04 12 5.04z"/>
+            <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.53 5.53 0 0 1-2.4 3.62l3.72 2.89c2.18-2.01 3.72-4.98 3.72-8.7z"/>
+            <path fill="#FBBC05" d="M5.75 14.27A6.9 6.9 0 0 1 5.37 12c0-.79.14-1.55.37-2.27L1.9 6.75A11.5 11.5 0 0 0 .5 12c0 1.86.44 3.61 1.4 5.25l3.85-2.98z"/>
+            <path fill="#34A853" d="M12 23.5c3.09 0 5.69-1.02 7.58-2.77l-3.72-2.89c-1.03.7-2.35 1.11-3.86 1.11-2.92 0-5.37-2.05-6.26-4.68l-3.84 2.98C3.76 20.97 7.58 23.5 12 23.5z"/>
+          </svg>
+          Google
+        </button>
+        <button type="button" class="social" data-provider="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.77 1.05.77 2.13v3.16c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          GitHub
+        </button>
+      </div>
+      <p class="footer-note">Devam ederek <a href="#">Kullanım Koşulları</a>'nı ve <a href="#">Gizlilik Politikası</a>'nı kabul etmiş olursun.</p>
     </div>
   </div>
 </main>
@@ -888,7 +885,6 @@
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canHover = window.matchMedia("(hover: hover)").matches;
   const DEMO_OTP = "123456";
 
   const rootEl = document.documentElement;
@@ -902,9 +898,9 @@
 
   const toastWrap = $("#toastWrap");
   const toastIcons = {
-    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
-    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',
-    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M20 6L9 17l-5-5"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 16v-5M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg>'
   };
 
   function showToast(text, type) {
@@ -918,191 +914,6 @@
       el.addEventListener("animationend", () => el.remove(), { once: true });
     }, 3200);
   }
-
-  const orbCanvas = $("#orb");
-  const octx = orbCanvas.getContext("2d");
-  let OW = 0, OH = 0;
-  const orbMouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  const BLOBS = [
-    { hue: 262, base: 0.55, ampX: 0.32, ampY: 0.24, speed: 0.00021, phase: 0 },
-    { hue: 190, base: 0.5, ampX: 0.38, ampY: 0.3, speed: 0.00016, phase: 2.1 },
-    { hue: 320, base: 0.42, ampX: 0.3, ampY: 0.34, speed: 0.00025, phase: 4.2 },
-    { hue: 232, base: 0.48, ampX: 0.42, ampY: 0.2, speed: 0.00013, phase: 1.2 },
-    { hue: 280, base: 0.36, ampX: 0.36, ampY: 0.38, speed: 0.00019, phase: 5.3 }
-  ];
-
-  function resizeOrb() {
-    OW = orbCanvas.width = window.innerWidth * devicePixelRatio;
-    OH = orbCanvas.height = window.innerHeight * devicePixelRatio;
-    orbCanvas.style.width = window.innerWidth + "px";
-    orbCanvas.style.height = window.innerHeight + "px";
-  }
-
-  function orbTick(now) {
-    octx.clearRect(0, 0, OW, OH);
-    octx.globalCompositeOperation = "lighter";
-    orbMouse.x += (orbMouse.tx - orbMouse.x) * 0.03;
-    orbMouse.y += (orbMouse.ty - orbMouse.y) * 0.03;
-
-    const t = now;
-    for (const b of BLOBS) {
-      const cx = OW * (0.5 + Math.sin(t * b.speed + b.phase) * b.ampX) + orbMouse.x * 60 * devicePixelRatio;
-      const cy = OH * (0.5 + Math.cos(t * b.speed * 1.31 + b.phase) * b.ampY) + orbMouse.y * 60 * devicePixelRatio;
-      const r = OW * b.base * (0.85 + Math.sin(t * b.speed * 3 + b.phase) * 0.15);
-      const g = octx.createRadialGradient(cx, cy, 0, cx, cy, r);
-      g.addColorStop(0, "hsla(" + b.hue + ", 85%, 62%, 0.34)");
-      g.addColorStop(0.45, "hsla(" + (b.hue + 18) + ", 80%, 55%, 0.12)");
-      g.addColorStop(1, "hsla(" + (b.hue + 30) + ", 80%, 50%, 0)");
-      octx.fillStyle = g;
-      octx.beginPath();
-      octx.arc(cx, cy, r, 0, Math.PI * 2);
-      octx.fill();
-    }
-    octx.globalCompositeOperation = "source-over";
-    if (!prefersReduced) requestAnimationFrame(orbTick);
-  }
-
-  resizeOrb();
-  if (prefersReduced) {
-    orbTick(4000);
-  } else {
-    requestAnimationFrame(orbTick);
-  }
-  window.addEventListener("resize", resizeOrb);
-  window.addEventListener("mousemove", (e) => {
-    orbMouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
-    orbMouse.ty = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-
-  const glow = $("#cursorGlow");
-  const dot = $("#cursorDot");
-  if (canHover && !prefersReduced) {
-    let gx = -500, gy = -500, dx = -500, dy = -500;
-    let mx = -500, my = -500;
-    window.addEventListener("mousemove", (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      glow.style.opacity = "1";
-      dot.style.opacity = "1";
-    }, { passive: true });
-    document.addEventListener("mouseleave", () => {
-      glow.style.opacity = "0";
-      dot.style.opacity = "0";
-    });
-    (function cursorLoop() {
-      gx += (mx - gx) * 0.08;
-      gy += (my - gy) * 0.08;
-      dx += (mx - dx) * 0.35;
-      dy += (my - dy) * 0.35;
-      glow.style.transform = "translate(" + gx + "px," + gy + "px)";
-      dot.style.transform = "translate(" + dx + "px," + dy + "px)";
-      requestAnimationFrame(cursorLoop);
-    })();
-  }
-
-  const confCanvas = $("#confetti");
-  const cctx = confCanvas.getContext("2d");
-  let pieces = [];
-  let confettiRunning = false;
-
-  function resizeConfetti() {
-    confCanvas.width = window.innerWidth * devicePixelRatio;
-    confCanvas.height = window.innerHeight * devicePixelRatio;
-    confCanvas.style.width = window.innerWidth + "px";
-    confCanvas.style.height = window.innerHeight + "px";
-  }
-  resizeConfetti();
-  window.addEventListener("resize", resizeConfetti);
-
-  const CONF_COLORS = ["#a78bfa", "#22d3ee", "#f472b6", "#facc15", "#34d399", "#818cf8"];
-
-  function fireConfetti() {
-    if (prefersReduced) return;
-    const W = confCanvas.width, H = confCanvas.height;
-    pieces = [];
-    for (let i = 0; i < 170; i++) {
-      pieces.push({
-        x: W * (0.3 + Math.random() * 0.4),
-        y: H * 0.18,
-        vx: (Math.random() - 0.5) * 11 * devicePixelRatio,
-        vy: (Math.random() * -9 - 3) * devicePixelRatio,
-        w: (5 + Math.random() * 6) * devicePixelRatio,
-        h: (3 + Math.random() * 4) * devicePixelRatio,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.25,
-        color: CONF_COLORS[Math.floor(Math.random() * CONF_COLORS.length)],
-        life: 1
-      });
-    }
-    if (!confettiRunning) {
-      confettiRunning = true;
-      confettiTick();
-    }
-  }
-
-  function confettiTick() {
-    const H = confCanvas.height;
-    cctx.clearRect(0, 0, confCanvas.width, H);
-    let alive = false;
-    for (const p of pieces) {
-      p.vy += 0.32 * devicePixelRatio;
-      p.vx *= 0.99;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rot += p.vr;
-      if (p.y > H * 0.8) p.life -= 0.02;
-      if (p.life > 0 && p.y < H) {
-        alive = true;
-        cctx.save();
-        cctx.translate(p.x, p.y);
-        cctx.rotate(p.rot);
-        cctx.globalAlpha = Math.max(0, p.life);
-        cctx.fillStyle = p.color;
-        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        cctx.restore();
-      }
-    }
-    if (alive) {
-      requestAnimationFrame(confettiTick);
-    } else {
-      confettiRunning = false;
-      cctx.clearRect(0, 0, confCanvas.width, H);
-    }
-  }
-
-  const card = $("#card");
-
-  if (canHover && !prefersReduced) {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const rx = (e.clientX - rect.left) / rect.width;
-      const ry = (e.clientY - rect.top) / rect.height;
-      card.style.transform = "rotateY(" + ((rx - 0.5) * 4).toFixed(2) + "deg) rotateX(" + ((0.5 - ry) * 4).toFixed(2) + "deg)";
-    });
-    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
-  }
-
-  $$(".magnetic").forEach((btn) => {
-    if (!canHover || prefersReduced) return;
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const mx = e.clientX - rect.left - rect.width / 2;
-      const my = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = "translate(" + (mx * 0.12).toFixed(1) + "px," + (my * 0.18).toFixed(1) + "px)";
-    });
-    btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
-    btn.addEventListener("click", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const ripple = document.createElement("span");
-      ripple.className = "ripple";
-      const size = Math.max(rect.width, rect.height);
-      ripple.style.width = ripple.style.height = size + "px";
-      ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
-      ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
-      btn.appendChild(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-    });
-  });
 
   const tabsEl = $("#tabs");
   const tabLogin = $("#tabLogin");
@@ -1126,7 +937,7 @@
 
   const viewText = {
     login: { title: "Tekrar Hoş Geldin", sub: greeting + " — devam etmek için hesabına giriş yap" },
-    signup: { title: "Aramıza Katıl", sub: "Saniyeler içinde hesabını oluştur" },
+    signup: { title: "Aramıza Katıl", sub: "30 saniyede hesabını oluştur" },
     forgot: { title: "Şifreni Mi Unuttun?", sub: "Merak etme, hepimizin başına gelir" },
     otp: { title: "E-postanı Doğrula", sub: "" }
   };
@@ -1140,7 +951,7 @@
       panel.hidden = !active;
       panel.classList.toggle("active", active);
     });
-    successView.classList.remove("active");
+    successView.classList.remove("active", "play");
     successView.setAttribute("aria-hidden", "true");
     const isAuth = view === "login" || view === "signup";
     tabsEl.style.display = isAuth ? "grid" : "none";
@@ -1183,9 +994,10 @@
     currentView = "success";
     setTimeout(() => {
       successView.classList.remove("play");
-      setView(thenView, "back");
+      setView(thenView);
       $("#cardTitle").textContent = viewText[thenView].title;
-    }, 3400);
+      $("#cardSubtitle").textContent = viewText[thenView].sub;
+    }, 3200);
   }
 
   tabLogin.addEventListener("click", () => setView("login"));
@@ -1235,7 +1047,6 @@
   const regPass = $("#regPass");
   const strength = $("#strength");
   const strengthLabel = $("#strengthLabel");
-  const strengthBars = $$(".strength-bars i", strength);
   const reqEls = {
     len: $('[data-req="len"]'),
     case: $('[data-req="case"]'),
@@ -1257,20 +1068,12 @@
     return { checks, score };
   }
 
-  function paintStrengthBars(score) {
-    const colors = { 1: "#fb7185", 2: "#fbbf24", 3: "#facc15", 4: "#34d399" };
-    strengthBars.forEach((bar, i) => {
-      bar.style.background = i < score ? colors[score] : "";
-    });
-  }
-
   regPass.addEventListener("input", () => {
     const value = regPass.value;
     if (!value) {
       strength.classList.remove("show");
       strength.dataset.score = "0";
       strengthLabel.textContent = "Şifre gücü";
-      paintStrengthBars(0);
       for (const k in reqEls) reqEls[k].classList.remove("ok");
       return;
     }
@@ -1278,7 +1081,6 @@
     strength.classList.add("show");
     strength.dataset.score = String(score);
     strengthLabel.textContent = SCORE_LABELS[score];
-    paintStrengthBars(score);
     for (const k in reqEls) reqEls[k].classList.toggle("ok", checks[k]);
   });
   bindClear(regPass, $("#regPassField"));
@@ -1306,7 +1108,6 @@
     }
 
     submitWithLoading(loginForm, () => {
-      fireConfetti();
       showToast("Giriş başarılı. Hoş geldin! 🎉", "success");
       loginForm.reset();
       capsHint.classList.remove("show");
@@ -1369,7 +1170,6 @@
       signupForm.reset();
       strength.classList.remove("show");
       strength.dataset.score = "0";
-      paintStrengthBars(0);
       for (const k in reqEls) reqEls[k].classList.remove("ok");
     });
   });
@@ -1475,7 +1275,6 @@
       btn.classList.remove("loading");
       textEl.textContent = btn.dataset.label;
       if (code === DEMO_OTP) {
-        fireConfetti();
         showToast("E-postan doğrulandı. Hesabın hazır! ✨", "success");
         otpInputs.forEach((i) => { i.value = ""; i.classList.remove("filled"); });
         clearInterval(resendInterval);
@@ -1494,8 +1293,7 @@
     const btn = $(".btn", form);
     const textEl = $(".btn-text", btn);
     btn.classList.add("loading");
-    btn.style.transform = "";
-    textEl.textContent = "Lütfen bekle…";
+    textEl.textContent = "Bekle…";
     hideMsg();
 
     setTimeout(() => {
