@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hesabına Giriş Yap</title>
+<style>
+  :root {
+    --bg-1: #0f0c29;
+    --bg-2: #302b63;
+    --bg-3: #24243e;
+    --accent-1: #7c3aed;
+    --accent-2: #06b6d4;
+    --accent-3: #f472b6;
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --input-bg: rgba(255, 255, 255, 0.06);
+    --error: #fb7185;
+    --success: #34d399;
+    --radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: 16px; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    color: var(--text);
+    overflow: hidden;
+    position: relative;
+    padding: 1.5rem;
+  }
+
+  /* ---------- Arka plan animasyonları ---------- */
+  .aurora {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    filter: blur(90px);
+    opacity: 0.55;
+  }
+  .aurora span {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+  .aurora span:nth-child(1) {
+    width: 45vmax; height: 45vmax;
+    background: var(--accent-1);
+    top: -15%; left: -10%;
+    animation: drift1 18s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(2) {
+    width: 40vmax; height: 40vmax;
+    background: var(--accent-2);
+    bottom: -20%; right: -10%;
+    animation: drift2 22s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(3) {
+    width: 30vmax; height: 30vmax;
+    background: var(--accent-3);
+    top: 40%; left: 55%;
+    animation: drift3 26s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(18vw, 12vh) scale(1.25); }
+  }
+  @keyframes drift2 {
+    from { transform: translate(0, 0) scale(1.1); }
+    to   { transform: translate(-14vw, -16vh) scale(0.9); }
+  }
+  @keyframes drift3 {
+    from { transform: translate(0, 0) scale(0.95); }
+    to   { transform: translate(-20vw, 10vh) scale(1.2); }
+  }
+
+  /* Yıldız / parçacık dokusu */
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1.5px 1.5px at 60% 20%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.5px 1.5px at 90% 85%, rgba(255,255,255,.35), transparent);
+    opacity: .7;
+  }
+
+  /* ---------- Kart ---------- */
+  .card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    padding: 2.75rem 2.25rem 2.25rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    animation: cardIn .8s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,.35), transparent 30%, transparent 70%, rgba(255,255,255,.2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ---------- Logo & başlık ---------- */
+  .logo {
+    width: 64px; height: 64px;
+    margin: 0 auto 1.25rem;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    box-shadow: 0 8px 24px rgba(124, 58, 237, .45);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .logo svg { width: 32px; height: 32px; }
+
+  h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: .925rem;
+    margin: .5rem 0 1.75rem;
+  }
+
+  /* ---------- Form ---------- */
+  form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .field { position: relative; }
+
+  .field input {
+    width: 100%;
+    padding: 1rem 1rem .9rem 3rem;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+  }
+  .field input::placeholder { color: transparent; }
+  .field label {
+    position: absolute;
+    left: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: .95rem;
+    pointer-events: none;
+    transition: all .22s cubic-bezier(.4,0,.2,1);
+  }
+  .field input:focus,
+  .field input:not(:placeholder-shown) {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .field input:focus ~ label,
+  .field input:not(:placeholder-shown) ~ label {
+    top: 0;
+    left: 2.9rem;
+    font-size: .72rem;
+    padding: 0 .35rem;
+    color: #c4b5fd;
+    background: #242145;
+    border-radius: 6px;
+  }
+  .field input:focus {
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, .25);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .field .icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px; height: 20px;
+    color: var(--text-dim);
+    pointer-events: none;
+    transition: color .25s;
+  }
+  .field input:focus ~ .icon { color: #c4b5fd; }
+
+  .toggle-pass {
+    position: absolute;
+    right: .9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    padding: .3rem;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    transition: color .2s, background .2s;
+  }
+  .toggle-pass:hover { color: var(--text); background: rgba(255,255,255,.08); }
+  .toggle-pass svg { width: 19px; height: 19px; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .84rem;
+    margin-top: -.15rem;
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--text-dim);
+    cursor: pointer;
+    user-select: none;
+  }
+  .remember input {
+    appearance: none;
+    width: 17px; height: 17px;
+    border: 1.5px solid rgba(255,255,255,.35);
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    transition: background .2s, border-color .2s;
+    flex-shrink: 0;
+  }
+  .remember input:checked {
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    border-color: transparent;
+  }
+  .remember input:checked::after {
+    content: "";
+    position: absolute;
+    left: 4.5px; top: 1.5px;
+    width: 4px; height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .remember:hover { color: var(--text); }
+
+  a.link {
+    color: #a5b4fc;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  a.link:hover { color: #c7d2fe; text-decoration: underline; }
+
+  .btn {
+    position: relative;
+    width: 100%;
+    padding: 1rem;
+    font: inherit;
+    font-size: .98rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .18s, box-shadow .25s, filter .25s;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, .4);
+    margin-top: .35rem;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(124, 58, 237, .55); }
+  .btn:active { transform: translateY(0); filter: brightness(.95); }
+  .btn .shine {
+    position: absolute;
+    top: 0; left: -80%;
+    width: 60%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+    transform: skewX(-20deg);
+    animation: shine 3.2s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0%, 60% { left: -80%; }
+    100%    { left: 130%; }
+  }
+  .btn.loading { pointer-events: none; filter: saturate(.6); }
+  .spinner {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: -4px;
+    margin-left: .5rem;
+  }
+  .btn.loading .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Sosyal giriş ---------- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    color: var(--text-dim);
+    font-size: .8rem;
+    margin: 1.4rem 0 1rem;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .socials { display: flex; gap: .75rem; }
+  .social {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .8rem;
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--text);
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .2s, transform .18s, border-color .2s;
+  }
+  .social:hover {
+    background: rgba(255,255,255,.12);
+    border-color: rgba(255,255,255,.28);
+    transform: translateY(-2px);
+  }
+  .social svg { width: 18px; height: 18px; }
+
+  .signup {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: .88rem;
+    margin-top: 1.5rem;
+  }
+
+  /* ---------- Mesajlar ---------- */
+  .msg {
+    display: none;
+    padding: .7rem 1rem;
+    border-radius: 12px;
+    font-size: .85rem;
+    font-weight: 500;
+    animation: msgIn .35s cubic-bezier(.22,1,.36,1);
+  }
+  .msg.show { display: block; }
+  .msg.error {
+    background: rgba(251, 113, 133, .12);
+    border: 1px solid rgba(251, 113, 133, .35);
+    color: var(--error);
+  }
+  .msg.success {
+    background: rgba(52, 211, 153, .12);
+    border: 1px solid rgba(52, 211, 153, .35);
+    color: var(--success);
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .shake { animation: shake .45s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+  }
+
+  .error-text {
+    display: none;
+    color: var(--error);
+    font-size: .78rem;
+    margin: .35rem 0 0 .25rem;
+  }
+  .field.invalid input { border-color: var(--error); }
+  .field.invalid .error-text { display: block; }
+
+  /* ---------- Duyarlılık ---------- */
+  @media (max-width: 480px) {
+    .card { padding: 2.25rem 1.5rem 1.75rem; }
+    .aurora { filter: blur(60px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="noise" aria-hidden="true"></div>
+
+<main class="card">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+      <path d="M2 17l10 5 10-5"/>
+      <path d="M2 12l10 5 10-5"/>
+    </svg>
+  </div>
+
+  <h1>Tekrar Hoş Geldin</h1>
+  <p class="subtitle">Devam etmek için hesabına giriş yap</p>
+
+  <div class="msg" id="msg" role="alert"></div>
+
+  <form id="loginForm" novalidate>
+    <div class="field" id="emailField">
+      <input type="email" id="email" placeholder=" " autocomplete="email" />
+      <label for="email">E-posta adresi</label>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <path d="M2 7l10 6 10-6"/>
+      </svg>
+      <p class="error-text">Geçerli bir e-posta adresi gir</p>
+    </div>
+
+    <div class="field" id="passField">
+      <input type="password" id="password" placeholder=" " autocomplete="current-password" />
+      <label for="password">Şifre</label>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="10" rx="3"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <button type="button" class="toggle-pass" id="togglePass" aria-label="Şifreyi göster/gizle">
+        <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+      <p class="error-text">Şifre en az 6 karakter olmalı</p>
+    </div>
+
+    <div class="row">
+      <label class="remember">
+        <input type="checkbox" id="remember" />
+        Beni hatırla
+      </label>
+      <a href="#" class="link">Şifremi unuttum</a>
+    </div>
+
+    <button type="submit" class="btn" id="submitBtn">
+      <span class="shine" aria-hidden="true"></span>
+      <span id="btnText">Giriş Yap</span><span class="spinner" id="spinner"></span>
+    </button>
+  </form>
+
+  <div class="divider">veya şununla devam et</div>
+
+  <div class="socials">
+    <button type="button" class="social" aria-label="Google ile giriş">
+      <svg viewBox="0 0 24 24">
+        <path fill="#EA4335" d="M12 5.04c1.7 0 3.22.59 4.42 1.74l3.29-3.29C17.73 1.63 15.09.5 12 .5 7.58.5 3.76 3.03 1.9 6.75l3.84 2.98C6.63 7.09 9.08 5.04 12 5.04z"/>
+        <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.53 5.53 0 0 1-2.4 3.62l3.72 2.89c2.18-2.01 3.72-4.98 3.72-8.7z"/>
+        <path fill="#FBBC05" d="M5.75 14.27A6.9 6.9 0 0 1 5.37 12c0-.79.14-1.55.37-2.27L1.9 6.75A11.5 11.5 0 0 0 .5 12c0 1.86.44 3.61 1.4 5.25l3.85-2.98z"/>
+        <path fill="#34A853" d="M12 23.5c3.09 0 5.69-1.02 7.58-2.77l-3.72-2.89c-1.03.7-2.35 1.11-3.86 1.11-2.92 0-5.37-2.05-6.26-4.68l-3.84 2.98C3.76 20.97 7.58 23.5 12 23.5z"/>
+      </svg>
+      Google
+    </button>
+    <button type="button" class="social" aria-label="GitHub ile giriş">
+      <svg viewBox="0 0 24 24" fill="#fff">
+        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.77 1.05.77 2.13v3.16c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+      </svg>
+      GitHub
+    </button>
+  </div>
+
+  <p class="signup">Hesabın yok mu? <a href="#" class="link">Kayıt ol</a></p>
+</main>
+
+<script>
+  const form = document.getElementById("loginForm");
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+  const emailField = document.getElementById("emailField");
+  const passField = document.getElementById("passField");
+  const btn = document.getElementById("submitBtn");
+  const btnText = document.getElementById("btnText");
+  const msg = document.getElementById("msg");
+  const togglePass = document.getElementById("togglePass");
+  const eyeOpen = document.getElementById("eyeOpen");
+  const eyeClosed = document.getElementById("eyeClosed");
+
+  togglePass.addEventListener("click", () => {
+    const show = password.type === "password";
+    password.type = show ? "text" : "password";
+    eyeOpen.style.display = show ? "none" : "";
+    eyeClosed.style.display = show ? "" : "none";
+    password.focus();
+  });
+
+  function clearInvalid(field) {
+    field.classList.remove("invalid");
+  }
+  email.addEventListener("input", () => clearInvalid(emailField));
+  password.addEventListener("input", () => clearInvalid(passField));
+
+  function showMessage(text, type) {
+    msg.textContent = text;
+    msg.className = "msg show " + type;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    if (!emailOk) { emailField.classList.add("invalid"); valid = false; }
+    if (password.value.length < 6) { passField.classList.add("invalid"); valid = false; }
+
+    if (!valid) {
+      form.classList.remove("shake");
+      void form.offsetWidth;
+      form.classList.add("shake");
+      showMessage("Lütfen işaretli alanları kontrol et.", "error");
+      return;
+    }
+
+    btn.classList.add("loading");
+    btnText.textContent = "Giriş yapılıyor";
+    msg.className = "msg";
+
+    setTimeout(() => {
+      btn.classList.remove("loading");
+      btnText.textContent = "Giriş Yap";
+      showMessage("Hoş geldin! Giriş başarılı 🎉", "success");
+    }, 1400);
+  });
+
+  document.querySelectorAll(".social").forEach((b) => {
+    b.addEventListener("click", () =>
+      showMessage("Sosyal giriş yakında eklenecek.", "success")
+    );
+  });
+</script>
+</body>
+</html>
